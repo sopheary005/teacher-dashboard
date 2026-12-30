@@ -321,7 +321,7 @@ class DashboardStore {
     const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(this.data, null, 2));
     const dlAnchorElem = document.createElement('a');
     dlAnchorElem.setAttribute('href', dataStr);
-    dlAnchorElem.setAttribute('download', NGS_Teacher_Pheary_Backup_${new Date().toISOString().slice(0, 10)}.json);
+    dlAnchorElem.setAttribute('download', `NGS_Teacher_Pheary_Backup_${new Date().toISOString().slice(0, 10)}.json`);
     dlAnchorElem.click();
   }
 

@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (tabId === 'portfolio') {
       renderPortfolios();
     } else if (tabId === 'tools') {
-      initFullTools();
+      if (typeof initFullTools === 'function') initFullTools();
     } else if (tabId === 'mathgames') {
       if (window.mathGames) {
         window.mathGames.showBlitzStart();
