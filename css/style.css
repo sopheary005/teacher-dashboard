@@ -603,3 +603,148 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
     print-color-adjust: exact !important;
   }
 }
+
+/* ==================== LESSON PLAN VIEWER & A4 PDF PRINT ==================== */
+#lessonPlanPrintRoot {
+  display: none;
+}
+
+.lp-doc {
+  background: #ffffff;
+  color: #0f172a;
+  font-family: 'Battambang', 'Kantumruy Pro', sans-serif;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px 24px;
+  line-height: 1.65;
+  font-size: 13px;
+}
+
+.lp-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 18px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  margin-bottom: 14px;
+}
+
+.lp-section {
+  margin-bottom: 13px;
+}
+
+.lp-section h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #312e81;
+  margin-bottom: 4px;
+}
+
+.lp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.lp-table th,
+.lp-table td {
+  border: 1px solid #334155;
+  padding: 7px 9px;
+  vertical-align: top;
+}
+
+.lp-table th {
+  background: #eef2ff;
+  color: #1e1b4b;
+  text-align: center;
+  font-weight: 700;
+}
+
+.lp-step-header td {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+  text-align: center;
+  padding: 6px;
+}
+
+.lp-col-side {
+  font-size: 11.5px;
+  color: #1e293b;
+}
+
+.lp-col-mid {
+  font-size: 12px;
+  color: #0f172a;
+}
+
+.lp-sign-date {
+  text-align: right;
+  font-size: 12px;
+  margin-top: 16px;
+  color: #1e293b;
+}
+
+.lp-sign-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-align: center;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.lp-worksheet {
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 2px dashed #cbd5e1;
+}
+
+/* Schedule Grid */
+.tt-grid th, .tt-grid td {
+  border: 1px solid #cbd5e1;
+  vertical-align: middle;
+}
+.dark .tt-grid th, .dark .tt-grid td {
+  border-color: #334155;
+}
+
+@media print {
+  body.printing-lessonplan > *:not(#lessonPlanPrintRoot) {
+    display: none !important;
+  }
+  body.printing-lessonplan #lessonPlanPrintRoot {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.printing-lessonplan .lp-doc {
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    font-size: 11.5px !important;
+  }
+  body.printing-lessonplan .lp-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+    border-top: none !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  body.printing-lessonplan .lp-table th,
+  body.printing-lessonplan .lp-step-header td,
+  body.printing-lessonplan .lp-meta-grid {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.printing-lessonplan .lp-title {
+    color: #0f172a !important;
+  }
+  body.printing-lessonplan tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

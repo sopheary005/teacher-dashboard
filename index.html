@@ -50,7 +50,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="css/style.css?v=2.2">
+  <link rel="stylesheet" href="css/style.css?v=2.3">
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col md:flex-row antialiased">
 
@@ -64,7 +64,7 @@
           <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-green-500 border-2 border-white dark:border-slate-800 rounded-full"></span>
         </div>
         <div class="overflow-hidden">
-          <h3 id="userDisplayName" class="font-bold text-sm text-purple-900 dark:text-purple-200 truncate">នួន បូណង</h3>
+          <h3 id="userDisplayName" class="font-bold text-sm text-purple-900 dark:text-purple-200 truncate">ថោង សុភារី</h3>
           <span id="userRole" class="text-xs text-purple-600 dark:text-purple-400 font-medium">គ្រូបង្រៀន</span>
         </div>
       </div>
@@ -397,8 +397,8 @@
               <canvas id="weeklyChart"></canvas>
             </div>
             <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mt-3 pt-3 border-t border-slate-100 dark:border-slate-700/60">
-              <span>មធ្យម ៥.២ ម៉ោង/ថ្ងៃ</span>
-              <span class="text-green-600 font-bold">កើនឡើង +១២% ធៀបនឹងសប្ដាហ៍មុន</span>
+              <span>សរុប ១៨ ម៉ោងសិក្សា/សប្ដាហ៍ (១៣.៥ ម៉ោង)</span>
+              <span class="text-purple-600 font-bold">8NGS-B2 · 9NGS-B1 · 9NGS-B2</span>
             </div>
           </div>
 
@@ -464,15 +464,30 @@
       </section>
 
       <!-- ==================== TAB: ATTENDANCE (វត្តមាន) ==================== -->
-      <section id="tab-attendance" class="tab-content hidden space-y-6">
+      <section id="tab-attendance" class="tab-content hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">ស្រង់វត្តមានសិស្ស</h2>
-            <p class="text-xs text-slate-500">ស្រង់វត្តមានប្រចាំថ្ងៃ និងតាមម៉ោងបង្រៀន</p>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">ស្រង់វត្តមាន &amp; បញ្ជីឈ្មោះសិស្ស</h2>
+            <p class="text-xs text-slate-500">បញ្ជីឈ្មោះសិស្ស 8NGS-B2, 9NGS-B1 និង 9NGS-B2 — ស្រង់វត្តមានប្រចាំថ្ងៃ</p>
           </div>
-          <button id="btnMarkAllPresent" class="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shadow flex items-center gap-2 transition">
-            <i class="fa-solid fa-check-double"></i> វត្តមានទាំងអស់ (Mark All Present)
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="attendanceDateInput" type="date" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold">
+            <button id="btnMarkAllPresent" class="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-xs shadow flex items-center gap-2 transition">
+              <i class="fa-solid fa-check-double"></i> វត្តមានទាំងអស់
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="attendanceClassFilterBar" class="flex flex-wrap gap-2"></div>
+          <div id="attendanceSummary" class="flex flex-wrap items-center gap-2"></div>
+        </div>
+
+        <div id="attDuplicateAlert" class="hidden p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+          <span class="text-lg shrink-0">⚠️</span>
+          <div>
+            <strong>សូមពិនិត្យបញ្ជីឈ្មោះ «9NGS-B2»៖</strong> ឯកសារ Excel ដែលបានផ្ញើមកសម្រាប់ 9NGS-B2 មានអត្តលេខ ឈ្មោះ និងពិន្ទុ <strong>ដូចគ្នា ១០០% ទៅនឹង 9NGS-B1</strong> (៣៦ នាក់)។ សូមផ្ញើឯកសារ 9NGS-B2 ត្រឹមត្រូវម្ដងទៀត។
+          </div>
         </div>
 
         <div id="attendanceListContainer">
@@ -481,11 +496,11 @@
       </section>
 
       <!-- ==================== TAB: GRADES & RANKING (បញ្ចូលពិន្ទុ) ==================== -->
-      <section id="tab-grades" class="tab-content hidden space-y-6">
+      <section id="tab-grades" class="tab-content hidden space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">បញ្ចូលពិន្ទុសិស្ស & ចំណាត់ថ្នាក់</h2>
-            <p class="text-xs text-slate-500">តេស្តប្រចាំខែ, ឆមាសទី១, ឆមាសទី២ និងគណនាចំណាត់ថ្នាក់ស្វ័យប្រវត្តិ</p>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">បញ្ចូលពិន្ទុសិស្ស &amp; ចំណាត់ថ្នាក់ (ប្រចាំខែវិច្ឆិកា)</h2>
+            <p class="text-xs text-slate-500">ពិន្ទុសកម្មភាព (60%) · ប្រឡងទម្រង់បិទ (20%) · ប្រឡងទម្រង់បើក (20%) · សរុប (100%)</p>
           </div>
           <div class="flex items-center gap-3">
             <button id="btnOpenAddStudent" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow flex items-center gap-2 transition">
@@ -497,25 +512,36 @@
           </div>
         </div>
 
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div id="gradesClassFilterBar" class="flex flex-wrap gap-2"></div>
+          <div id="gradesClassSummary" class="text-xs text-slate-600 dark:text-slate-300"></div>
+        </div>
+
+        <div id="gradesDuplicateAlert" class="hidden p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
+          <span class="text-lg shrink-0">⚠️</span>
+          <div>
+            <strong>សូមពិនិត្យបញ្ជី «9NGS-B2»៖</strong> ឯកសារ Excel 9NGS-B2 ដូចគ្នាទាំងស្រុងនឹង 9NGS-B1 (៣៦ នាក់)។ ចំណែកសិស្ស «ម៉ុនអារីយ៉ា (110731)» ផលបូកជាក់ស្ដែង 43.5+16+9.5 = <strong>69</strong> (Excel បង្ហាញ 74)។
+          </div>
+        </div>
+
         <!-- Grade Table Card -->
         <div class="card-soft overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs md:text-sm">
               <thead class="bg-purple-50 dark:bg-slate-800/80 text-purple-900 dark:text-purple-200 font-bold border-b border-purple-100 dark:border-slate-700">
                 <tr>
-                  <th class="p-3 text-center">ល.រ</th>
-                  <th class="p-3">អត្តលេខ</th>
-                  <th class="p-3">គោត្តនាម-នាម</th>
-                  <th class="p-3 text-center">ភេទ</th>
-                  <th class="p-3 text-center">ថ្នាក់</th>
-                  <th class="p-3 text-center">តេស្ត១ (២០)</th>
-                  <th class="p-3 text-center">តេស្ត២ (២០)</th>
-                  <th class="p-3 text-center">ឆមាស១ (៥០)</th>
-                  <th class="p-3 text-center">ឆមាស២ (៥០)</th>
-                  <th class="p-3 text-center">សរុប (១០០)</th>
-                  <th class="p-3 text-center">និទ្ទេស</th>
-                  <th class="p-3 text-center">ចំណាត់ថ្នាក់</th>
-                  <th class="p-3 text-center">សកម្មភាព</th>
+                  <th class="p-2.5 text-center">ល.រ</th>
+                  <th class="p-2.5">អត្តលេខ</th>
+                  <th class="p-2.5">គោត្តនាម-នាម</th>
+                  <th class="p-2.5 text-center">ភេទ</th>
+                  <th class="p-2.5 text-center">ថ្នាក់</th>
+                  <th class="p-2.5 text-center">សកម្មភាព (60%)</th>
+                  <th class="p-2.5 text-center">ទម្រង់បិទ (20%)</th>
+                  <th class="p-2.5 text-center">ទម្រង់បើក (20%)</th>
+                  <th class="p-2.5 text-center">សរុប (100%)</th>
+                  <th class="p-2.5 text-center">និទ្ទេស</th>
+                  <th class="p-2.5 text-center">ចំណាត់ថ្នាក់</th>
+                  <th class="p-2.5 text-center">សកម្មភាព</th>
                 </tr>
               </thead>
               <tbody id="gradesTableBody">
@@ -1498,9 +1524,17 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <div class="text-center mb-4">
+      <div class="text-center mb-3">
         <h3 class="font-bold text-lg text-slate-900 dark:text-white">កង់ចាប់ឈ្មោះសិស្ស 🎯</h3>
         <p class="text-xs text-purple-600 dark:text-purple-400">បង្វិលដើម្បីហៅឈ្មោះឆ្លើយ ឬធ្វើលំហាត់</p>
+        <div class="mt-2">
+          <select id="wheelClassSelect" class="px-3 py-1.5 rounded-xl border border-purple-200 dark:border-slate-600 bg-purple-50 dark:bg-slate-700 text-xs font-bold text-purple-800 dark:text-purple-200">
+            <option value="8NGS-B2">ថ្នាក់ 8NGS-B2</option>
+            <option value="9NGS-B1">ថ្នាក់ 9NGS-B1</option>
+            <option value="9NGS-B2">ថ្នាក់ 9NGS-B2</option>
+            <option value="ALL">ទាំងអស់ (All Classes)</option>
+          </select>
+        </div>
       </div>
 
       <!-- Canvas container with pointer -->
@@ -1572,6 +1606,10 @@
       <h3 class="font-bold text-base text-slate-900 dark:text-white mb-4">បន្ថែមសិស្សថ្មី</h3>
       <div class="space-y-3">
         <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">អត្តលេខ (ស្រេចចិត្ត)</label>
+          <input id="newStudentId" type="text" placeholder="ឧ. 0110530" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+        </div>
+        <div>
           <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">គោត្តនាម-នាម</label>
           <input id="newStudentName" type="text" placeholder="ឧ. កែវ សំណាង" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
         </div>
@@ -1579,6 +1617,7 @@
           <div>
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">ភេទ</label>
             <select id="newStudentSex" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+              <option value="">មិនបញ្ជាក់</option>
               <option value="ប្រុស">ប្រុស</option>
               <option value="ស្រី">ស្រី</option>
             </select>
@@ -1586,9 +1625,9 @@
           <div>
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">ថ្នាក់</label>
             <select id="newStudentClass" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
-              <option value="10A">10A</option>
-              <option value="11B">11B</option>
-              <option value="12A">12A</option>
+              <option value="8NGS-B2">8NGS-B2</option>
+              <option value="9NGS-B1">9NGS-B1</option>
+              <option value="9NGS-B2">9NGS-B2</option>
             </select>
           </div>
         </div>
@@ -1606,28 +1645,39 @@
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <h3 class="font-bold text-base text-slate-900 dark:text-white mb-4">ដាក់កិច្ចតែងការបង្រៀនថ្មី</h3>
+      <h3 class="font-bold text-base text-slate-900 dark:text-white mb-4">ដាក់កិច្ចតែងការបង្រៀនថ្មី (1 មេរៀន = 1 File)</h3>
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">ចំណងជើងកិច្ចតែងការ</label>
-          <input id="newPlanTitle" type="text" placeholder="ឧ. កិច្ចតែងការទី ០៤៖ អាំងតេក្រាលមិនកំណត់" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">ចំណងជើងមេរៀន</label>
+          <input id="newPlanTitle" type="text" placeholder="ឧ. មេរៀនទី១៖ ចំនួនសនិទាន" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">ថ្នាក់</label>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">កម្រិតថ្នាក់</label>
             <select id="newPlanGrade" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
-              <option value="ថ្នាក់ទី 10A">ថ្នាក់ទី 10A</option>
-              <option value="ថ្នាក់ទី 11B">ថ្នាក់ទី 11B</option>
-              <option value="ថ្នាក់ទី 12A">ថ្នាក់ទី 12A</option>
+              <option value="ថ្នាក់ទី ៨">ថ្នាក់ទី ៨</option>
+              <option value="ថ្នាក់ទី ៩" selected>ថ្នាក់ទី ៩</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">សប្ដាហ៍</label>
-            <input id="newPlanWeek" type="text" placeholder="សប្ដាហ៍ទី ០៤" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">ថ្នាក់</label>
+            <select id="newPlanClass" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+              <option value="8NGS-B2">8NGS-B2</option>
+              <option value="9NGS-B1" selected>9NGS-B1</option>
+              <option value="9NGS-B2">9NGS-B2</option>
+            </select>
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Google Drive Link / URL ឯកសារ</label>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">កាលបរិច្ឆេទ</label>
+          <input id="newPlanDate" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">ខ្លឹមសារសង្ខេប (ស្រេចចិត្ត)</label>
+          <textarea id="newPlanContent" rows="3" placeholder="សរសេរខ្លឹមសារមេរៀន ឬចំណុចសំខាន់ៗ..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">Google Drive Link / URL ឯកសារ (ស្រេចចិត្ត)</label>
           <input id="newPlanDrive" type="text" placeholder="https://drive.google.com/..." class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm">
         </div>
         <button id="btnSavePlan" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow mt-2">
@@ -1637,19 +1687,41 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: LESSON PLAN VIEWER & IN-FILE EDITOR ==================== -->
+  <div id="lessonPlanViewerModal" class="fixed inset-0 z-50 modal-overlay hidden flex items-start justify-center p-2 md:p-5 overflow-y-auto">
+    <div class="card-soft max-w-5xl w-full bg-white dark:bg-slate-900 relative shadow-2xl my-4 overflow-hidden">
+      <div class="sticky top-0 z-10 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 px-5 py-3.5 flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <h3 id="lpViewerTitle" class="font-bold text-base md:text-lg text-slate-900 dark:text-white truncate">កិច្ចតែងការបង្រៀន</h3>
+          <p id="lpViewerSub" class="text-[11px] text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="window.lessonPlanManager.closeViewer()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-red-100 text-slate-600 hover:text-red-600 flex items-center justify-center shrink-0 transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-4 md:p-5 space-y-4">
+        <div id="lpViewerTabs" class="flex flex-wrap gap-2 hidden"></div>
+        <div id="lpViewerEditor"></div>
+        <div id="lpViewerBody" class="overflow-x-auto"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col items-end pointer-events-none max-w-sm"></div>
 
   <!-- Scripts -->
-  <script src="js/data.js?v=2.6"></script>
+  <script src="js/data.js?v=3.0"></script>
   <script src="js/tools.js?v=2.6"></script>
-  <script src="js/grades.js?v=2.6"></script>
+  <script src="js/grades.js?v=3.0"></script>
+  <script src="js/lesson-plans-data.js?v=1.0"></script>
+  <script src="js/lesson-plans.js?v=1.0"></script>
   <script src="js/curriculum-questions.js?v=3.0"></script>
   <script src="js/extra-questions-g8-g9.js?v=2.0"></script>
   <script src="js/math-games.js?v=2.6"></script>
   <script src="js/question-bank.js?v=2.8"></script>
   <script src="js/worksheet.js?v=1.0"></script>
-  <script src="js/app.js?v=2.7"></script>
+  <script src="js/app.js?v=3.0"></script>
 </body>
 </html>
 

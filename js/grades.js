@@ -1,42 +1,57 @@
 /**
  * Student Grade Management & Attendance Processing
+ * Matches uploaded NGS November Excel columns:
+ *   ពិន្ទុសកម្មភាព (60%) | ប្រឡងទម្រង់បិទ (20%) | ប្រឡងទម្រង់បើក (20%) | សរុប (100%) | និទ្ទេស
  */
 
 class GradeManager {
   constructor() {
-    this.selectedClass = '10A';
+    this.selectedClass = '8NGS-B2';
+  }
+
+  getClasses() {
+    const classes = new Set((window.appStore.data.students || []).map(s => s.class));
+    if (classes.size === 0) return ['8NGS-B2', '9NGS-B1', '9NGS-B2'];
+    return Array.from(classes);
+  }
+
+  getStudentsByClass(className = null) {
+    const target = className || this.selectedClass;
+    const all = window.appStore.data.students || [];
+    if (!target || target === 'ALL') return all;
+    return all.filter(s => s.class === target);
+  }
+
+  getUid(student) {
+    return student.uid || `${student.class}_${student.id}`;
   }
 
   calculateStudentScore(student) {
-    const q1 = parseFloat(student.q1) || 0;
-    const q2 = parseFloat(student.q2) || 0;
-    const midterm = parseFloat(student.midterm) || 0;
-    const final = parseFloat(student.final) || 0;
+    const activity = parseFloat(student.activity) || 0;
+    const closedExam = parseFloat(student.closedExam) || 0;
+    const openExam = parseFloat(student.openExam) || 0;
 
-    // Total out of 100 or customized standard
-    // E.g. (q1 + q2)/2 * 0.2 + midterm * 0.3 + final * 0.5 or direct sum
-    // Let's do standard Cambodian high school 100 points scale:
-    // Monthly tests (20) + Midterm (40) + Final (40) or simple sum / 1.38
-    // Let's use clean total:
-    const total = q1 + q2 + midterm + final; // Max ~ 138 or normalized to 100
-    const score100 = Math.min(100, Math.round((total / 140) * 100));
+    // Exact sum out of 100 (rounded to 2 decimals to avoid float noise)
+    const rawTotal = activity + closedExam + openExam;
+    const total = Math.round(rawTotal * 100) / 100;
+    const score100 = Math.min(100, total);
 
     let letterGrade = 'F';
-    let khmerGrade = 'ខ្សោយ';
+    let khmerGrade = 'ធ្លាក់';
 
-    if (score100 >= 85) {
+    if (score100 >= 90) {
       letterGrade = 'A';
       khmerGrade = 'ឆ្នើម';
-    } else if (score100 >= 75) {
+    } else if (score100 >= 80) {
       letterGrade = 'B';
       khmerGrade = 'ល្អណាស់';
-    } else if (score100 >= 65) {
+    } else if (score100 >= 70) {
       letterGrade = 'C';
       khmerGrade = 'ល្អ';
-    } else if (score100 >= 55) {
+    } else if (score100 >= 60) {
       letterGrade = 'D';
       khmerGrade = 'ល្អបង្គួរ';
-    } else if (score100 >= 45) {
+    } else if (score100 >= 50) {
       letterGrade = 'E';
       khmerGrade = 'មធ្យម';
     } else {
@@ -45,6 +60,9 @@ class GradeManager {
     }
 
     return {
+      activity,
+      closedExam,
+      openExam,
       total,
       score100,
       letterGrade,
@@ -53,18 +71,17 @@ class GradeManager {
   }
 
   getRankedStudents(classList = null) {
-    const students = (classList || window.appStore.data.students).map(s => {
+    const list = classList || this.getStudentsByClass(this.selectedClass);
+    const students = list.map(s => {
       const calc = this.calculateStudentScore(s);
-      return { ...s, ...calc };
+      return { ...s, uid: this.getUid(s), ...calc };
     });
 
-    // Sort descending by score100
-    students.sort((a, b) => b.score100 - a.score100);
+    students.sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, 'km'));
 
-    // Assign rank
     let currentRank = 1;
     for (let i = 0; i < students.length; i++) {
-      if (i > 0 && students[i].score100 < students[i - 1].score100) {
+      if (i > 0 && students[i].total < students[i - 1].total) {
         currentRank = i + 1;
       }
       students[i].rank = currentRank;
@@ -74,21 +91,33 @@ class GradeManager {
   }
 
   exportCSV(students) {
-    const header = ['ល.រ', 'អត្តលេខ', 'គោត្តនាម-នាម', 'ភេទ', 'ថ្នាក់', 'តេស្ត១ (២០)', 'តេស្ត២ (២០)', 'ឆមាស១ (៥០)', 'ឆមាស២ (៥០)', 'សរុប (១០០)', 'និទ្ទេស', 'ចំណាត់ថ្នាក់', 'សម្គាល់'];
+    const header = [
+      'ល.រ',
+      'អត្តលេខ',
+      'គោត្តនាម-នាម',
+      'ភេទ',
+      'ថ្នាក់',
+      'ពិន្ទុសកម្មភាព (60%)',
+      'ប្រឡងទម្រង់បិទ (20%)',
+      'ប្រឡងទម្រង់បើក (20%)',
+      'សរុប (100%)',
+      'និទ្ទេស',
+      'ចំណាត់ថ្នាក់',
+      'សម្គាល់'
+    ];
     const rows = students.map((s, idx) => [
       idx + 1,
-      s.id,
+      `"${s.id}"`,
       `"${s.name}"`,
-      s.sex,
-      s.class,
-      s.q1,
-      s.q2,
-      s.midterm,
-      s.final,
-      s.score100,
+      `"${s.sex || '-'}"`,
+      `"${s.class}"`,
+      s.activity,
+      s.closedExam,
+      s.openExam,
+      s.total,
       s.letterGrade,
       s.rank,
-      `"${s.khmerGrade}"`
+      `"${s.khmerGrade}${s.note ? ' | ' + s.note : ''}"`
     ]);
 
     const csvContent = '\uFEFF' + [header.join(','), ...rows.map(e => e.join(','))].join('\n');
@@ -96,10 +125,10 @@ class GradeManager {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.setAttribute('href', url);
-    link.setAttribute('download', `បញ្ជីពិន្ទុសិស្ស_ថ្នាក់_${this.selectedClass}_${new Date().toISOString().slice(0, 10)}.csv`);
+    link.setAttribute('download', `បញ្ជីពិន្ទុសិស្ស_ខែវិច្ឆិកា_${this.selectedClass}_${new Date().toISOString().slice(0, 10)}.csv`);
     link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 }
 
 window.gradeManager = new GradeManager();
-
