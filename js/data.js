@@ -2,7 +2,7 @@
  * Data Storage & State Management for Teacher Bonorng Dashboard
  */
 
-const STORAGE_KEY = 'BONORNG_NGS_DASHBOARD_DATA_V1';
+const STORAGE_KEY = 'SOPHEARY_YK_NGS_DASHBOARD_V3';
 
 const defaultData = {
   profile: {
@@ -13,7 +13,7 @@ const defaultData = {
     schoolName: 'វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី',
     academicYear: '២០២៦-២០២៧',
     phone: '012 345 678',
-    email: 'bonorng@ngs.edu.kh',
+    email: 'sopheary@ngs.edu.kh',
     avatar: 'photo_2026-10-30_18-06-42.jpg',
     streak: 12
   },

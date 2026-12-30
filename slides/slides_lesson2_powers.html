@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>មេរៀនទី២៖ ស្វ័យគុណ (៥ ម៉ោងបង្រៀន) | អ្នកគ្រូ ថោង សុភារី - វិទ្យាល័យព្រះយុគន្ធរ NGS</title>
+  
+  <!-- Google Fonts: Kantumruy Pro & Moul -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&family=Moulpali&family=Battambang:wght@400;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- KaTeX for crisp mathematical formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f7fa',
+              100: '#e1eef4',
+              200: '#c3dde9',
+              500: '#1b6488',
+              600: '#145171',
+              700: '#0e4b68',
+              800: '#0c3d54',
+              900: '#082a3b',
+            },
+            accent: {
+              gold: '#d97706',
+              amber: '#f59e0b',
+              red: '#dc2626',
+              green: '#059669',
+            }
+          },
+          fontFamily: {
+            body: ['"Kantumruy Pro"', 'sans-serif'],
+            moul: ['"Moul"', 'cursive'],
+            muol: ['"Moul"', 'cursive'],
+            battambang: ['"Battambang"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background-color: #0b1e28;
+      color: #1e293b;
+      user-select: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    
+    .font-moul {
+      font-family: 'Moul', cursive;
+      letter-spacing: 0.5px;
+    }
+
+    /* 16:9 Aspect Ratio Slide Container */
+    #presentation-stage {
+      position: absolute;
+      top: 56px;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #081720;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+
+    .slide-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 177.78vh; /* 16:9 constraint based on height */
+      max-height: 56.25vw; /* 16:9 constraint based on width */
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Slide Card Elements */
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      background: #ffffff;
+      opacity: 0;
+      transition: opacity 0.25s ease-in-out;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      z-index: 10;
+    }
+
+    /* Watermark Background */
+    .slide-watermark {
+      position: absolute;
+      top: 50%;
+      left: 55%;
+      transform: translate(-50%, -50%);
+      width: 440px;
+      height: 440px;
+      background-image: url('images/school_logo_watermark.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      pointer-events: none;
+      opacity: 0.12;
+      z-index: 1;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      position: relative;
+      z-index: 10;
+      height: 64px;
+      background: linear-gradient(135deg, #0e4b68 0%, #145171 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      border-bottom: 3px solid #f59e0b;
+    }
+
+    /* Slide Footer */
+    .slide-footer {
+      position: relative;
+      z-index: 10;
+      height: 38px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* Slide Content Area */
+    .slide-content {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 36px;
+    }
+
+    /* Box styles matching the original PowerPoint */
+    .math-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      padding: 16px 20px;
+      transition: all 0.2s ease;
+    }
+
+    .math-card.highlight {
+      border-color: #0e4b68;
+      border-left-width: 6px;
+      background: linear-gradient(to right, #f0f7fa, #ffffff);
+    }
+
+    .math-card.formula {
+      background: #eff6ff;
+      border: 1.5px solid #3b82f6;
+      border-left-width: 6px;
+    }
+
+    .math-card.note {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-left-width: 6px;
+    }
+
+    .math-card.practice {
+      background: #f0fdf4;
+      border: 1.5px solid #10b981;
+      border-left-width: 6px;
+    }
+
+    /* Navigation pill button */
+    .part-pill {
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .part-pill.active {
+      background-color: #f59e0b;
+      color: #082a3b;
+      font-weight: 700;
+    }
+
+    .part-pill:not(.active) {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+    }
+
+    .part-pill:not(.active):hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Print styling */
+    @media print {
+      body {
+        overflow: visible;
+        background: white;
+      }
+      #top-navbar, #bottom-toolbar, #drawer-thumbnails {
+        display: none !important;
+      }
+      #presentation-stage {
+        position: static;
+        padding: 0;
+        background: transparent;
+      }
+      .slide-viewport {
+        max-width: none;
+        max-height: none;
+        width: 100%;
+        height: auto;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        opacity: 1 !important;
+        height: 100vh;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 flex flex-col h-screen">
+
+  <!-- TOP APP BAR -->
+  <header id="top-navbar" class="h-14 bg-brand-900 border-b border-brand-800 flex items-center justify-between px-4 z-50 shadow-md">
+    <div class="flex items-center space-x-3">
+      <img src="images/school_logo_clean.png" alt="School Logo" class="w-9 h-9 rounded-full border border-amber-400 bg-white shadow-sm p-0.5">
+      <div>
+        <h1 class="text-white text-sm font-semibold flex items-center gap-2">
+          <span>គណិតវិទ្យា ថ្នាក់ទី៨</span>
+          <span class="text-xs bg-amber-500/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full font-normal">មេរៀនទី២៖ ស្វ័យគុណ</span>
+        </h1>
+        <p class="text-xs text-brand-200">អ្នកគ្រូ ថោង សុភារី • វិទ្យាល័យព្រះយុគន្ធរ (សាលារៀនជំនាន់ថ្មី NGS)</p>
+      </div>
+    </div>
+
+    <!-- Filter by Part / Session pills -->
+    <div class="hidden lg:flex items-center space-x-1.5 overflow-x-auto py-1">
+      <button onclick="filterPart('all')" id="btn-part-all" class="part-pill active">ទាំងអស់ (៣៦ ស្លាយ)</button>
+      <button onclick="filterPart(1)" id="btn-part-1" class="part-pill">ម៉ោងទី ១ (ស្វ័យគុណ & វិធីគុណ)</button>
+      <button onclick="filterPart(2)" id="btn-part-2" class="part-pill">ម៉ោងទី ២ (វិធីចែក & ស្វ័យគុណនៃស្វ័យគុណ)</button>
+      <button onclick="filterPart(3)" id="btn-part-3" class="part-pill">ម៉ោងទី ៣ (ផលគុណ & ផលចែក)</button>
+      <button onclick="filterPart(4)" id="btn-part-4" class="part-pill">ម៉ោងទី ៤ (ស្វ័យគុណនៃ ១០ & ស្តង់ដា)</button>
+      <button onclick="filterPart(5)" id="btn-part-5" class="part-pill">ម៉ោងទី ៥ (ឬសការេ & ឬសគូប)</button>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center space-x-2">
+      <span id="slide-indicator" class="text-xs text-amber-300 font-bold bg-brand-800 px-2.5 py-1 rounded-md border border-brand-700">ស្លាយ ១ / ៣៦</span>
+      <button onclick="toggleThumbnails()" title="បញ្ជីស្លាយទាំងអស់" class="p-2 text-brand-200 hover:text-white hover:bg-brand-800 rounded-md transition text-xs flex items-center gap-1">
+        <i class="fa-solid fa-table-cells-large"></i>
+      </button>
+      <button onclick="toggleFullScreen()" title="បញ្ចាំងពេញអេក្រង់ (F)" class="p-2 text-brand-200 hover:text-white hover:bg-brand-800 rounded-md transition text-xs flex items-center gap-1">
+        <i class="fa-solid fa-expand"></i>
+      </button>
+      <button onclick="window.print()" title="ព្រីន ឬ Export ជា PDF" class="p-2 text-brand-200 hover:text-white hover:bg-brand-800 rounded-md transition text-xs flex items-center gap-1">
+        <i class="fa-solid fa-print"></i>
+      </button>
+      <a href="../index.html" title="ត្រឡប់ទៅផ្ទាំងគ្រូបង្រៀន (Dashboard)" class="p-2 bg-brand-700 hover:bg-brand-600 text-white rounded-md text-xs font-medium transition flex items-center gap-1">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- STAGE (16:9 Aspect Ratio) -->
+  <main id="presentation-stage">
+    <div class="slide-viewport" id="slide-viewport">
+
+      <!-- ======================================================== -->
+      <!-- SLIDE 1: COVER & TEACHER PROFILE                         -->
+      <!-- ======================================================== -->
+      <section class="slide active" data-slide="1" data-part="intro">
+        <div class="flex h-full w-full">
+          <!-- Left Col (Teacher Card) -->
+          <div class="w-[34%] bg-gradient-to-b from-[#0e4b68] to-[#082a3b] text-white flex flex-col items-center justify-between p-6 relative shadow-2xl">
+            <!-- School Crest / Header -->
+            <div class="flex items-center gap-3 w-full bg-white/10 p-2.5 rounded-xl border border-white/15 backdrop-blur-sm">
+              <img src="images/school_logo_clean.png" alt="NGS Logo" class="w-12 h-12 rounded-full bg-white p-0.5 shadow-md">
+              <div class="leading-tight">
+                <div class="font-moul text-[11px] text-amber-300">វិទ្យាល័យព្រះយុគន្ធរ</div>
+                <div class="text-[10px] text-sky-100 font-semibold tracking-wide">សាលារៀនជំនាន់ថ្មី (NGS)</div>
+              </div>
+            </div>
+
+            <!-- Portrait Frame -->
+            <div class="my-auto flex flex-col items-center">
+              <div class="relative p-1.5 rounded-3xl bg-gradient-to-tr from-amber-400 via-sky-300 to-amber-200 shadow-2xl">
+                <img src="images/teacher_photo.jpg" alt="អ្នកគ្រូ ថោង សុភារី" class="w-44 h-52 object-cover object-top rounded-[22px] shadow-inner border border-white/40">
+                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-amber-500 text-brand-950 font-bold text-xs px-3 py-0.5 rounded-full shadow-md whitespace-nowrap">
+                  គ្រូបង្រៀនគណិតវិទ្យា
+                </div>
+              </div>
+
+              <!-- Name & Role Box -->
+              <div class="mt-6 text-center">
+                <h3 class="font-moul text-lg text-white tracking-wide">អ្នកគ្រូ ថោង សុភារី</h3>
+                <p class="text-xs text-sky-200 mt-1">គ្រូបង្រៀនកម្រិតមូលដ្ឋាន</p>
+                <div class="inline-flex items-center gap-1.5 mt-2 bg-white/15 px-3 py-1 rounded-full text-[11px] text-amber-200 border border-white/20">
+                  <i class="fa-solid fa-graduation-cap"></i> ថ្នាក់ទី៨ • គណិតវិទ្យា
+                </div>
+              </div>
+            </div>
+
+            <!-- Left Footer note -->
+            <div class="text-[11px] text-sky-300/80 text-center border-t border-white/10 pt-2 w-full">
+              ក្រសួងអប់រំ យុវជន និងកីឡា
+            </div>
+          </div>
+
+          <!-- Right Col (Lesson Header & Textbook Info) -->
+          <div class="flex-1 bg-white flex flex-col justify-between p-10 relative overflow-hidden">
+            <!-- Decorative curve lines -->
+            <div class="absolute top-0 right-0 w-72 h-72 bg-sky-50 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-amber-50/50 rounded-full blur-3xl -mr-32 -mb-32 pointer-events-none"></div>
+            
+            <div>
+              <div class="inline-flex items-center gap-2 bg-brand-50 text-brand-700 px-3.5 py-1.5 rounded-lg border border-brand-200 text-xs font-semibold">
+                <i class="fa-solid fa-book-open"></i> សៀវភៅសិក្សាគោល គណិតវិទ្យាថ្នាក់ទី៨
+              </div>
+
+              <div class="mt-6">
+                <span class="text-amber-600 font-bold text-sm tracking-wider uppercase">ជំពូកទី ១ • ចំនួន និងពិជគណិត</span>
+                <h2 class="font-moul text-3xl text-brand-700 mt-2 leading-relaxed">
+                  មេរៀនទី ២ ៖ ស្វ័យគុណ
+                </h2>
+                <div class="h-1 w-24 bg-amber-500 rounded-full mt-3"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-4 mt-8">
+                <div class="math-card highlight">
+                  <div class="text-xs font-bold text-brand-700 flex items-center gap-2">
+                    <i class="fa-regular fa-clock text-amber-500"></i> កាលវិភាគបង្រៀន
+                  </div>
+                  <div class="text-sm font-semibold text-slate-800 mt-1">បែងចែកជា ៥ ម៉ោងបង្រៀន</div>
+                  <p class="text-xs text-slate-500 mt-0.5">ស្របតាមកិច្ចតែងការ និងគរុកោសល្យ ៥ ជំហាន</p>
+                </div>
+
+                <div class="math-card highlight">
+                  <div class="text-xs font-bold text-brand-700 flex items-center gap-2">
+                    <i class="fa-solid fa-bookmark text-amber-500"></i> ទំព័រសៀវភៅសិក្សា
+                  </div>
+                  <div class="text-sm font-semibold text-slate-800 mt-1">ទំព័រ ១៣ ដល់ ២៤</div>
+                  <p class="text-xs text-slate-500 mt-0.5">សៀវភៅពុម្ពគណិតវិទ្យាថ្នាក់ទី៨</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notice card -->
+            <div class="bg-gradient-to-r from-sky-50 to-blue-50 border border-sky-200 rounded-xl p-4 flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-brand-700 text-amber-300 flex items-center justify-center shrink-0 shadow-md">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+              <div class="text-xs leading-relaxed text-slate-700">
+                <strong class="text-brand-800">ប្អូនៗសិស្សានុសិស្សទាំងអស់គ្នា៖</strong> 
+                មេរៀននេះជាមូលដ្ឋានគ្រឹះដ៏សំខាន់សម្រាប់ពិជគណិតវិទ្យា វិទ្យាសាស្ត្រ និងរូបវិទ្យា។ សូមត្រៀមសៀវភៅសរសេរ ប៊ិច និងបន្ទាត់ដើម្បីអនុវត្តលំហាត់ទាំងអស់គ្នា!
+              </div>
+            </div>
+
+            <!-- Footer indicator -->
+            <div class="flex items-center justify-between text-xs text-slate-400 border-t border-slate-100 pt-3">
+              <span>វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)</span>
+              <span>ចុច ➔ ឬប្រើ Arrow Keys ដើម្បីប្តូរស្លាយ</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SLIDE 2: TEXTBOOK COVER & REFERENCES                     -->
+      <!-- ======================================================== -->
+      <section class="slide" data-slide="2" data-part="intro">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="font-moul text-sm text-amber-300">ឯកសារយោង និងសៀវភៅសិក្សាគោល</span>
+          </div>
+          <span class="text-xs text-sky-200">ក្រសួងអប់រំ យុវជន និងកីឡា</span>
+        </div>
+
+        <div class="slide-content flex items-center justify-center gap-10">
+          <div class="slide-watermark"></div>
+          
+          <div class="w-64 h-[410px] rounded-xl shadow-2xl border-4 border-amber-300 overflow-hidden transform hover:scale-105 transition duration-300">
+            <img src="images/textbook_cover.png" alt="គណិតវិទ្យា ថ្នាក់ទី៨" class="w-full h-full object-cover">
+          </div>
+
+          <div class="max-w-xl space-y-4">
+            <div class="math-card highlight">
+              <h3 class="font-moul text-base text-brand-700">សៀវភៅសិក្សាគោល គណិតវិទ្យា ថ្នាក់ទី៨</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                រៀបចំដោយ ក្រសួងអប់រំ យុវជន និងកីឡា នៃព្រះរាជាណាចក្រកម្ពុជា។ មេរៀនទី២ «ស្វ័យគុណ» មានខ្លឹមសារចាប់ពី <strong>ទំព័រ ១៣ ដល់ទំព័រ ២៤</strong>។
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="math-card">
+                <span class="font-bold text-brand-700 block">ខ្លឹមសារសិក្សា៖</span>
+                <span class="text-slate-600">ស្វ័យគុណ, វិធីគុណ-ចែក, លក្ខណៈស្វ័យគុណ, ស្វ័យគុណនៃ១០, ទម្រង់ស្តង់ដា, ឬសការេ និងឬសគូប។</span>
+              </div>
+              <div class="math-card">
+                <span class="font-bold text-brand-700 block">សម្ភារៈឧបទេស៖</span>
+                <span class="text-slate-600">សៀវភៅពុម្ព, បន្ទាត់, កម្រងសំណួរ AI Gemini/Google, PickerWheel, ម៉ាស៊ីនគិតលេខ។</span>
+              </div>
+            </div>
+
+            <div class="math-card note flex items-center gap-3">
+              <i class="fa-solid fa-circle-info text-amber-600 text-lg"></i>
+              <div class="text-xs text-amber-900 leading-relaxed">
+                ស្លាយមេរៀននេះត្រូវបានរៀបចំឡើងយ៉ាងលម្អិតស្របតាម <strong>កិច្ចតែងការបង្រៀនទាំង ៥ ម៉ោង</strong> របស់អ្នកគ្រូ ថោង សុភារី សម្រាប់សាលារៀនជំនាន់ថ្មី (NGS)។
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • គណិតវិទ្យា ថ្នាក់ទី៨</span>
+          <span>ស្លាយ ២</span>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SLIDE 3: 5 PARTS SCHEDULE OVERVIEW                       -->
+      <!-- ======================================================== -->
+      <section class="slide" data-slide="3" data-part="intro">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="font-moul text-sm text-amber-300">រចនាសម្ព័ន្ធមេរៀនចែកជា ៥ ម៉ោងបង្រៀន</span>
+          </div>
+          <span class="text-xs text-sky-200">ផែនការបង្រៀនតាមកិច្ចតែងការ</span>
+        </div>
+
+        <div class="slide-content">
+          <div class="slide-watermark"></div>
+          
+          <div class="grid grid-cols-5 gap-3 h-full">
+            <!-- Part 1 Card -->
+            <div class="math-card flex flex-col justify-between border-t-4 border-t-blue-600 hover:shadow-lg transition">
+              <div>
+                <span class="inline-block px-2 py-0.5 bg-blue-100 text-blue-800 text-[11px] font-bold rounded">ម៉ោងទី ១</span>
+                <h4 class="font-bold text-xs text-brand-800 mt-2">សញ្ញាណ & វិធីគុណ</h4>
+                <ul class="text-[11px] text-slate-600 mt-2 space-y-1">
+                  <li>• ១. សញ្ញាណស្វ័យគុណ</li>
+                  <li>• គោល & និទស្សន្ត</li>
+                  <li>• និយមន័យ $a^n$</li>
+                  <li>• ២. វិធីគុណ $a^m \cdot a^n = a^{m+n}$</li>
+                </ul>
+              </div>
+              <div class="text-[10px] text-slate-400 border-t pt-2">ទំព័រ ១៣ - ១៥</div>
+            </div>
+
+            <!-- Part 2 Card -->
+            <div class="math-card flex flex-col justify-between border-t-4 border-t-emerald-600 hover:shadow-lg transition">
+              <div>
+                <span class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[11px] font-bold rounded">ម៉ោងទី ២</span>
+                <h4 class="font-bold text-xs text-brand-800 mt-2">វិធីចែក & ស្វ័យគុណនៃស្វ័យគុណ</h4>
+                <ul class="text-[11px] text-slate-600 mt-2 space-y-1">
+                  <li>• ៣. វិធីចែក $\frac{a^m}{a^n} = a^{m-n}$</li>
+                  <li>• ស្វ័យគុណសូន្យ $a^0 = 1$</li>
+                  <li>• និទស្សន្តអវិជ្ជមាន $a^{-n} = \frac{1}{a^n}$</li>
+                  <li>• ៤.១ ស្វ័យគុណនៃស្វ័យគុណ $(a^m)^n$</li>
+                </ul>
+              </div>
+              <div class="text-[10px] text-slate-400 border-t pt-2">ទំព័រ ១៦ - ១៧</div>
+            </div>
+
+            <!-- Part 3 Card -->
+            <div class="math-card flex flex-col justify-between border-t-4 border-t-amber-600 hover:shadow-lg transition">
+              <div>
+                <span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-800 text-[11px] font-bold rounded">ម៉ោងទី ៣</span>
+                <h4 class="font-bold text-xs text-brand-800 mt-2">ផលគុណ & ផលចែក</h4>
+                <ul class="text-[11px] text-slate-600 mt-2 space-y-1">
+                  <li>• ៤.២ ស្វ័យគុណនៃផលគុណ</li>
+                  <li>• $(ab)^n = a^n b^n$</li>
+                  <li>• ៤.៣ ស្វ័យគុណនៃផលចែក</li>
+                  <li>• $(\frac{a}{b})^n = \frac{a^n}{b^n}$</li>
+                </ul>
+              </div>
+              <div class="text-[10px] text-slate-400 border-t pt-2">ទំព័រ ១៧ - ១៨</div>
+            </div>
+
+            <!-- Part 4 Card -->
+            <div class="math-card flex flex-col justify-between border-t-4 border-t-purple-600 hover:shadow-lg transition">
+              <div>
+                <span class="inline-block px-2 py-0.5 bg-purple-100 text-purple-800 text-[11px] font-bold rounded">ម៉ោងទី ៤</span>
+                <h4 class="font-bold text-xs text-brand-800 mt-2">ស្វ័យគុណ ១០ & ស្តង់ដា</h4>
+                <ul class="text-[11px] text-slate-600 mt-2 space-y-1">
+                  <li>• ៤.៤ ស្វ័យគុណនៃ ១០</li>
+                  <li>• វិធានរំកិលក្បៀស</li>
+                  <li>• ៤.៥ ទម្រង់ស្តង់ដា $A \times 10^n$</li>
+                  <li>• អនុវត្តលើរូបវិទ្យា & គីមី</li>
+                </ul>
+              </div>
+              <div class="text-[10px] text-slate-400 border-t pt-2">ទំព័រ ១៩ - ២១</div>
+            </div>
+
+            <!-- Part 5 Card -->
+            <div class="math-card flex flex-col justify-between border-t-4 border-t-rose-600 hover:shadow-lg transition">
+              <div>
+                <span class="inline-block px-2 py-0.5 bg-rose-100 text-rose-800 text-[11px] font-bold rounded">ម៉ោងទី ៥</span>
+                <h4 class="font-bold text-xs text-brand-800 mt-2">ឬសការេ & ឬសគូប</h4>
+                <ul class="text-[11px] text-slate-600 mt-2 space-y-1">
+                  <li>• ៤.៦ ក. ឬសការេ $\sqrt{a}$</li>
+                  <li>• ខ. ឬសគូប $\sqrt[3]{a}$</li>
+                  <li>• គ. បំបែកកត្តាបឋម</li>
+                  <li>• ប្រើម៉ាស៊ីនគិតលេខ</li>
+                </ul>
+              </div>
+              <div class="text-[10px] text-slate-400 border-t pt-2">ទំព័រ ២២ - ២៤</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • រចនាសម្ព័ន្ធមេរៀន ៥ ម៉ោង</span>
+          <span>ស្លាយ ៣</span>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- PART 1: SLIDES 4 - 13                                    -->
+      <!-- ======================================================== -->
+      
+      <!-- Slide 4: Part 1 Objectives -->
+      <section class="slide" data-slide="4" data-part="1">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ១</span>
+            <span class="font-moul text-sm text-white">វត្ថុបំណងមេរៀន (ម៉ោងទី ១)</span>
+          </div>
+          <span class="text-xs text-sky-200">រយៈពេល ៨៥ នាទី</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="text-xs text-slate-600 font-medium">
+            បន្ទាប់ពីបានសិក្សាមេរៀនម៉ោងទី១នេះចប់ ប្អូនៗសិស្សានុសិស្សនឹងទទួលបាន៖
+          </div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <div class="math-card highlight">
+              <div class="flex items-center gap-2 text-brand-700 font-bold text-sm mb-2">
+                <i class="fa-solid fa-brain text-amber-500"></i>
+                <span>វិជ្ជាសម្បទា</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                សិស្សកំណត់ <strong>សញ្ញាណស្វ័យគុណ</strong> និងប្រាប់ពីវិធីគណនា <strong>ផលគុណស្វ័យគុណដែលមានគោលដូចគ្នា</strong> បានត្រឹមត្រូវ តាមរយៈសំណួរបំផុស និងឧទាហរណ៍។
+              </p>
+            </div>
+
+            <div class="math-card highlight">
+              <div class="flex items-center gap-2 text-brand-700 font-bold text-sm mb-2">
+                <i class="fa-solid fa-pen-ruler text-emerald-500"></i>
+                <span>បំណិនសម្បទា</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                សិស្សចេះ <strong>សរសេរស្វ័យគុណជាផលគុណ</strong> និងសរសេរផលគុណដែលមានកត្តាដូចៗគ្នាជាស្វ័យគុណបានត្រឹមត្រូវ ព្រមទាំងអនុវត្តគុណស្វ័យគុណគោលដូចគ្នាក្នុងលំហាត់។
+              </p>
+            </div>
+
+            <div class="math-card highlight">
+              <div class="flex items-center gap-2 text-brand-700 font-bold text-sm mb-2">
+                <i class="fa-solid fa-users text-blue-500"></i>
+                <span>ចរិយាសម្បទា</span>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                មានទម្លាប់ក្នុងការ <strong>សិក្សាជាក្រុម ពិភាក្សាដៃគូ</strong> និងចែករំលែកចំណេះដឹងរវាងមិត្តរួមថ្នាក់ដោយស្មារតីសហការ និងយកចិត្តទុកដាក់។
+              </p>
+            </div>
+          </div>
+
+          <!-- 5 Steps Breakdown -->
+          <div class="math-card bg-slate-50 border border-slate-200">
+            <h5 class="text-xs font-bold text-brand-800 mb-2">ដំណើរការបង្រៀន ៥ ជំហាន (៨៥ នាទី)៖</h5>
+            <div class="grid grid-cols-5 gap-2 text-[11px] text-center">
+              <div class="p-2 rounded bg-white border border-slate-200"><strong>ជំហានទី១</strong><br>រដ្ឋបាលថ្នាក់ (៣ នាទី)</div>
+              <div class="p-2 rounded bg-white border border-slate-200"><strong>ជំហានទី២</strong><br>រំលឹកមេរៀន (៧ នាទី)</div>
+              <div class="p-2 rounded bg-amber-50 border border-amber-300 text-brand-900 font-semibold"><strong>ជំហានទី៣</strong><br>មេរៀនថ្មី (៦០ នាទី)</div>
+              <div class="p-2 rounded bg-white border border-slate-200"><strong>ជំហានទី៤</strong><br>ពង្រឹងពុទ្ធិ (១០ នាទី)</div>
+              <div class="p-2 rounded bg-white border border-slate-200"><strong>ជំហានទី៥</strong><br>កិច្ចការផ្ទះ (៥ នាទី)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ១ (ម៉ោងទី ១)</span>
+          <span>ស្លាយ ៤</span>
+        </div>
+      </section>
+
+      <!-- Slide 5: Part 1 Review -->
+      <section class="slide" data-slide="5" data-part="1">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ១</span>
+            <span class="font-moul text-sm text-white">ជំហានទី២ ៖ រំលឹកមេរៀនចាស់ (៧ នាទី)</span>
+          </div>
+          <span class="text-xs text-sky-200">សំណួរបំផុសចំណេះដឹងចាស់</span>
+        </div>
+
+        <div class="slide-content space-y-5">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <h4 class="font-bold text-xs text-brand-800 mb-1">សំណួរពិភាក្សា៖ ចូរសរសេរកន្សោមខាងក្រោមជាផលគុណនៃកត្តា</h4>
+            <p class="text-xs text-slate-500">សិស្ស ២ នាក់ឡើងឆ្លើយលើក្តារខៀន ឬឆ្លើយផ្ទាល់មាត់</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-6">
+            <div class="math-card space-y-3">
+              <div class="flex items-center justify-between border-b pb-2">
+                <span class="font-bold text-sm text-brand-700">ក. តើ $x^3$ និង $x^2$ ស្មើនឹងអ្វី?</span>
+                <span class="text-xs px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-semibold">អញ្ញាត</span>
+              </div>
+              <div class="text-sm space-y-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <div>• $x^3 = x \times x \times x$ <span class="text-xs text-slate-500">($x$ ចំនួន ៣ ដង)</span></div>
+                <div>• $x^2 = x \times x$ <span class="text-xs text-slate-500">($x$ ចំនួន ២ ដង)</span></div>
+              </div>
+            </div>
+
+            <div class="math-card space-y-3">
+              <div class="flex items-center justify-between border-b pb-2">
+                <span class="font-bold text-sm text-brand-700">ខ. តើ $2^3$ និង $2^2$ ស្មើនឹងប៉ុន្មាន?</span>
+                <span class="text-xs px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-semibold">ចំនួនពិត</span>
+              </div>
+              <div class="text-sm space-y-2 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                <div>• $2^3 = 2 \times 2 \times 2 = 8$</div>
+                <div>• $2^2 = 2 \times 2 = 4$</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="math-card note flex items-center gap-3">
+            <i class="fa-solid fa-arrows-turn-to-dots text-amber-600 text-xl"></i>
+            <div class="text-xs text-amber-950">
+              <strong>សន្និដ្ឋានបឋម៖</strong> ការសរសេរផលគុណនៃលេខ ឬអញ្ញាតដដែលៗជាច្រើនដង គេអាចបង្រួមវាឱ្យខ្លី និងងាយស្រួលអាន ដោយប្រើប្រាស់ <strong>«ស្វ័យគុណ»</strong>។
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ១ (ម៉ោងទី ១)</span>
+          <span>ស្លាយ ៥</span>
+        </div>
+      </section>
+
+      <!-- Slide 6: Concept of Exponents -->
+      <section class="slide" data-slide="6" data-part="1">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ១</span>
+            <span class="font-moul text-sm text-white">១. សញ្ញាណស្វ័យគុណ</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ១៣</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <div class="font-bold text-xs text-brand-800">ឧទាហរណ៍ជាក់ស្តែង៖</div>
+            <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+              សហរដ្ឋអាមេរិកមានសាខាយានដ្ឋានដកដង្ហើមរហូតដល់ជាង $10\,000$ កន្លែង។<br>
+              ចំនួន $10\,000$ អាចសរសេរជាផលគុណ៖ $10\,000 = 10 \times 10 \times 10 \times 10$។<br>
+              គេសរសេរផលគុណ $10 \times 10 \times 10 \times 10$ នេះឱ្យកាន់តែខ្លីដោយប្រើនិទស្សន្តគឺ៖ <strong class="text-brand-700 text-base">$10^4$</strong>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 items-center">
+            <!-- Diagram of Base and Exponent -->
+            <div class="bg-gradient-to-br from-brand-50 to-white p-5 rounded-xl border-2 border-brand-500 shadow-md flex items-center justify-around">
+              <div class="text-center">
+                <div class="text-5xl font-black text-brand-900 tracking-tight flex items-start justify-center">
+                  <span>10</span>
+                  <span class="text-3xl text-red-600 font-bold -mt-2 ml-1">4</span>
+                </div>
+                <div class="text-xs font-semibold text-brand-700 mt-2">ស្វ័យគុណ (Power)</div>
+              </div>
+
+              <div class="space-y-3 text-xs border-l pl-4 border-brand-200">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-brand-700"></span>
+                  <span>ចំនួន <strong>10</strong> ហៅថា <strong>គោល (Base)</strong></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-red-600"></span>
+                  <span>ចំនួន <strong>4</strong> ហៅថា <strong>និទស្សន្ត (Exponent)</strong></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                  <span><strong>$10^4$</strong> ហៅថា <strong>ស្វ័យគុណ</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reading guide -->
+            <div class="math-card space-y-2">
+              <div class="font-bold text-xs text-brand-800 border-b pb-1">របៀបអានស្វ័យគុណ៖</div>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <div class="p-2 bg-slate-50 rounded border">$5^2$ : អានថា <strong>៥ ស្វ័យគុណ ២</strong> ឬ <strong>៥ ការេ</strong></div>
+                <div class="p-2 bg-slate-50 rounded border">$9^3$ : អានថា <strong>៩ ស្វ័យគុណ ៣</strong> ឬ <strong>៩ គូប</strong></div>
+                <div class="p-2 bg-slate-50 rounded border">$8^4$ : អានថា <strong>៨ ស្វ័យគុណ ៤</strong></div>
+                <div class="p-2 bg-slate-50 rounded border">$(\frac{4}{3})^7$ : អានថា <strong>$\frac{4}{3}$ ស្វ័យគុណ ៧</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ១ (ម៉ោងទី ១)</span>
+          <span>ស្លាយ ៦</span>
+        </div>
+      </section>
+
+      <!-- Slide 7: Definition of Exponents -->
+      <section class="slide" data-slide="7" data-part="1">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ១</span>
+            <span class="font-moul text-sm text-white">និយមន័យនៃស្វ័យគុណ</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ១៤</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card formula text-center py-5">
+            <h3 class="font-moul text-sm text-blue-900 mb-2">និយមន័យ</h3>
+            <p class="text-xs text-slate-700 mb-3">
+              បើ $a$ ជាចំនួនសនិទាន និង $n$ ជាចំនួនគត់រ៉ឺឡាទីបខុសពីសូន្យ នោះគេបាន៖
+            </p>
+            <div class="text-2xl font-bold text-brand-900 bg-white py-3 px-6 rounded-lg inline-block border border-blue-200 shadow-sm">
+              $$a^n = \underbrace{a \times a \times a \times \dots \times a}_{n \text{ កត្តា}}$$
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Rules of (-1)^n -->
+            <div class="math-card note">
+              <div class="font-bold text-xs text-amber-900 flex items-center gap-1.5 mb-2">
+                <i class="fa-solid fa-star text-amber-500"></i> សម្គាល់ពិសេស៖
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-amber-200 space-y-2 text-xs">
+                <div class="flex items-center justify-between">
+                  <span>$(-1)^n = 1$</span>
+                  <span class="text-slate-500">កាលណា $n$ ជាចំនួនគត់គូ (២, ៤, ៦, ...)</span>
+                </div>
+                <div class="flex items-center justify-between border-t pt-1.5">
+                  <span>$(-1)^n = -1$</span>
+                  <span class="text-slate-500">កាលណា $n$ ជាចំនួនគត់សេស (១, ៣, ៥, ...)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Notes on signs -->
+            <div class="math-card">
+              <div class="font-bold text-xs text-brand-800 mb-2">ចំណាំលើសញ្ញា៖</div>
+              <ul class="text-xs text-slate-600 space-y-1.5">
+                <li>• បើគោលវិជ្ជមាន $(+) \implies$ ស្វ័យគុណវិជ្ជមានជានិច្ច</li>
+                <li>• បើគោលអវិជ្ជមាន $(-)$ លើកជាស្វ័យគុណគូ $\implies$ វិជ្ជមាន $(+)$</li>
+                <li>• បើគោលអវិជ្ជមាន $(-)$ លើកជាស្វ័យគុណសេស $\implies$ អវិជ្ជមាន $(-)$</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ១ (ម៉ោងទី ១)</span>
+          <span>ស្លាយ ៧</span>
+        </div>
+      </section>
+
+      <!-- Slide 8: Examples 1 & 2 -->
+      <section class="slide" data-slide="8" data-part="1">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ១</span>
+            <span class="font-moul text-sm text-white">លំហាត់គំរូទី ១ និងទី ២</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ១៤</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <!-- Model Ex 1 -->
+          <div class="math-card">
+            <div class="font-bold text-xs text-brand-800 mb-1">លំហាត់គំរូទី១៖ ចូរសរសេរផលគុណខាងក្រោមជាស្វ័យគុណ រួចប្រាប់គោល និងនិទស្សន្ត</div>
+            <div class="grid grid-cols-2 gap-3 text-xs mt-2 bg-slate-50 p-2.5 rounded border border-slate-200">
+              <div>
+                <strong>ក.</strong> $4 \times 4 \times 4 \times 4 \times 4 \times 4 = 4^6$<br>
+                <span class="text-brand-700">➜ គោលគឺ <strong>4</strong> និង និទស្សន្តគឺ <strong>6</strong></span>
+              </div>
+              <div>
+                <strong>ខ.</strong> $\underbrace{a \times a \times \dots \times a}_{2010 \text{ កត្តា}} = a^{2010}$<br>
+                <span class="text-brand-700">➜ គោលគឺ <strong>$a$</strong> និង និទស្សន្តគឺ <strong>2010</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Model Ex 2 -->
+          <div class="math-card">
+            <div class="font-bold text-xs text-brand-800 mb-1">លំហាត់គំរូទី២៖ សរសេរស្វ័យគុណជាផលគុណដែលមានកត្តាដូចគ្នា រួចគណនា</div>
+            <div class="grid grid-cols-4 gap-2 text-xs mt-2">
+              <div class="p-2 bg-slate-50 rounded border">
+                <strong>ក.</strong> $2^5 = 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2$<br>
+                <span class="font-bold text-emerald-700 text-sm">= 32</span>
+              </div>
+              <div class="p-2 bg-slate-50 rounded border">
+                <strong>ខ.</strong> $(\frac{2}{3})^3 = \frac{2}{3} \cdot \frac{2}{3} \cdot \frac{2}{3}$<br>
+                <span class="font-bold text-emerald-700 text-sm">= \frac{8}{27}</span>
+              </div>
+              <div class="p-2 bg-slate-50 rounded border">
+                <strong>គ.</strong> $(-3)^3 = (-3)(-3)(-3)$<br>
+                <span class="font-bold text-red-600 text-sm">= -27</span>
+              </div>
+              <div class="p-2 bg-slate-50 rounded border">
+                <strong>ឃ.</strong> $(-2)^6 = (-2)^6$<br>
+                <span class="font-bold text-emerald-700 text-sm">= 64</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ១ (ម៉ោងទី ១)</span>
+          <span>ស្លាយ ៨</span>
+        </div>
+      </section>
+
+      <!-- Slide 9: Practice 1 -->
+      <section class="slide" data-slide="9" data-part="1">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ១</span>
+            <span class="font-moul text-sm text-white">ប្រតិបត្តិ (គិត ២ នាទី)</span>
+          </div>
+          <span class="text-xs text-sky-200">សិស្សអនុវត្តជាបុគ្គល ឬដៃគូ</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card practice">
+            <h4 class="font-bold text-xs text-emerald-900 mb-2">១. ចូរសរសេរផលគុណខាងក្រោមជាស្វ័យគុណ រួចប្រាប់គោលនិងនិទស្សន្ត៖</h4>
+            <div class="grid grid-cols-2 gap-4 text-xs">
+              <div class="bg-white p-3 rounded border border-emerald-200">
+                <strong>ក.</strong> $x \cdot x \cdot x \cdot x \cdot x$<br>
+                <span class="text-emerald-700 font-bold mt-1 inline-block">➜ ចម្លើយ៖ $x^5$ (គោល $x$, និទស្សន្ត $5$)</span>
+              </div>
+              <div class="bg-white p-3 rounded border border-emerald-200">
+                <strong>ខ.</strong> $\underbrace{y \cdot y \cdot y \dots y}_{2013 \text{ កត្តា}}$<br>
+                <span class="text-emerald-700 font-bold mt-1 inline-block">➜ ចម្លើយ៖ $y^{2013}$ (គោល $y$, និទស្សន្ត $2013$)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="math-card practice">
+            <h4 class="font-bold text-xs text-emerald-900 mb-2">២. ចូរសរសេរស្វ័យគុណខាងក្រោមជាផលគុណដែលមានកត្តាដូចគ្នា រួចគណនា៖</h4>
+            <div class="grid grid-cols-3 gap-3 text-xs">
+              <div class="bg-white p-3 rounded border border-emerald-200">
+                <strong>ក.</strong> $3^4 = 3 \times 3 \times 3 \times 3$<br>
+                <span class="text-emerald-700 font-bold text-sm">➜ = 81</span>
+              </div>
+              <div class="bg-white p-3 rounded border border-emerald-200">
+                <strong>ខ.</strong> $(-\frac{1}{2})^6 = (-\frac{1}{2})^6$<br>
+                <span class="text-emerald-700 font-bold text-sm">➜ = \frac{1}{64}</span>
+              </div>
+              <div class="bg-white p-3 rounded border border-emerald-200">
+                <strong>គ.</strong> $(-2)^7 = (-2)^7$<br>
+                <span class="text-red-600 font-bold text-sm">➜ = -128</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ១ (ម៉ោងទី ១)</span>
+          <span>ស្លាយ ៩</span>
+        </div>
+      </section>
+
+      <!-- Slide 10: Multiplication of Powers -->
+      <section class="slide" data-slide="10" data-part="1">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ១</span>
+            <span class="font-moul text-sm text-white">២. វិធីគុណស្វ័យគុណដែលមាននិទស្សន្តជាចំនួនគត់រ៉ឺឡាទីប</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ១៥</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <div class="font-bold text-xs text-brand-800">ឧទាហរណ៍បំផុស៖ សរសេរកន្សោមដោយប្រើនិទស្សន្តតែមួយ</div>
+            <div class="grid grid-cols-2 gap-3 text-xs mt-2">
+              <div class="bg-white p-2.5 rounded border">
+                <strong>ក.</strong> $2^3 \times 2^4 = (2 \times 2 \times 2) \times (2 \times 2 \times 2 \times 2) = 2^{3+4} = \mathbf{2^7}$
+              </div>
+              <div class="bg-white p-2.5 rounded border">
+                <strong>ខ.</strong> $3^5 \times 3^7 = 3^{5+7} = \mathbf{3^{12}}$
+              </div>
+            </div>
+          </div>
+
+          <!-- The Rule Box -->
+          <div class="math-card formula text-center py-4">
+            <h4 class="font-moul text-sm text-blue-900 mb-1">ជាទូទៅ (ទ្រឹស្តីបទវិធីគុណ)</h4>
+            <p class="text-xs text-slate-700 mb-3">
+              ដើម្បីគុណស្វ័យគុណដែលមាន <strong>គោលដូចគ្នា</strong> គេត្រូវ <strong>រក្សាទុកគោលឱ្យនៅដដែល</strong> ហើយ <strong>បូកនិទស្សន្តនិងនិទស្សន្ត</strong>។
+            </p>
+            <div class="text-2xl font-bold text-brand-900 bg-white py-2.5 px-8 rounded-lg inline-block border border-blue-300 shadow-md">
+              $$a^m \cdot a^n = a^{m+n}$$
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">បើ $a$ ជាចំនួនសនិទាន និង $m, n$ ជាចំនួនគត់រ៉ឺឡាទីប</p>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ១ (ម៉ោងទី ១)</span>
+          <span>ស្លាយ ១០</span>
+        </div>
+      </section>
+
+      <!-- Slide 11: Multiplication Examples & Solutions -->
+      <section class="slide" data-slide="11" data-part="1">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ១</span>
+            <span class="font-moul text-sm text-white">លំហាត់គំរូ វិធីគុណស្វ័យគុណ</span>
+          </div>
+          <span class="text-xs text-sky-200">ដំណោះស្រាយលម្អិត</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <!-- Ex A -->
+            <div class="math-card">
+              <span class="font-bold text-xs text-brand-800 block mb-1">ក. $10^{-3} \times 10^4$</span>
+              <div class="text-xs space-y-1.5 bg-slate-50 p-2.5 rounded border border-slate-200">
+                <div>$= 10^{-3 + 4}$</div>
+                <div>$= 10^1$</div>
+                <div class="font-bold text-emerald-700 text-sm">$= 10$</div>
+              </div>
+            </div>
+
+            <!-- Ex B -->
+            <div class="math-card">
+              <span class="font-bold text-xs text-brand-800 block mb-1">ខ. $(-5y^2)(7y^8)$</span>
+              <div class="text-xs space-y-1.5 bg-slate-50 p-2.5 rounded border border-slate-200">
+                <div>$= (-5 \cdot 7)(y^2 \cdot y^8)$</div>
+                <div>$= -35 \cdot y^{2+8}$</div>
+                <div class="font-bold text-emerald-700 text-sm">$= -35y^{10}$</div>
+              </div>
+            </div>
+
+            <!-- Ex C -->
+            <div class="math-card">
+              <span class="font-bold text-xs text-brand-800 block mb-1">គ. $(-5xy^{-2})(\frac{3}{5}x^3 y^8)$</span>
+              <div class="text-xs space-y-1.5 bg-slate-50 p-2.5 rounded border border-slate-200">
+                <div>$= (-5 \cdot \frac{3}{5})(x \cdot x^3)(y^{-2} \cdot y^8)$</div>
+                <div>$= -3 \cdot x^{1+3} \cdot y^{-2+8}$</div>
+                <div class="font-bold text-emerald-700 text-sm">$= -3x^4 y^6$</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Box -->
+          <div class="math-card practice">
+            <h5 class="font-bold text-xs text-emerald-900 mb-2">ប្រតិបត្តិក្នុងថ្នាក់ (គណនា)៖</h5>
+            <div class="grid grid-cols-3 gap-3 text-xs">
+              <div class="p-2 bg-white rounded border"><strong>ក.</strong> $x^9 \cdot x^4 = \mathbf{x^{13}}$</div>
+              <div class="p-2 bg-white rounded border"><strong>ខ.</strong> $(\frac{3}{2})^2 \cdot (\frac{3}{2})^{-2} = (\frac{3}{2})^0 = \mathbf{1}$</div>
+              <div class="p-2 bg-white rounded border"><strong>គ.</strong> $(3x^4 y^{-3})(-\frac{4}{3}x^{-2}y) = \mathbf{-4x^2 y^{-2}}$</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ១ (ម៉ោងទី ១)</span>
+          <span>ស្លាយ ១១</span>
+        </div>
+      </section>
+
+      <!-- Slide 12: Part 1 Consolidation -->
+      <section class="slide" data-slide="12" data-part="1">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ១</span>
+            <span class="font-moul text-sm text-white">ជំហានទី៤ ៖ ពង្រឹងពុទ្ធិ (១០ នាទី)</span>
+          </div>
+          <span class="text-xs text-sky-200">អនុវត្តជាបុគ្គលលើសន្លឹកកិច្ចការ</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <h4 class="font-bold text-xs text-brand-800 mb-2">លំហាត់ពង្រឹងពុទ្ធិ៖ ចូរគណនាតម្លៃនៃស្វ័យគុណខាងក្រោម</h4>
+            <div class="grid grid-cols-3 gap-3 text-xs">
+              <div class="bg-white p-3 rounded-lg border shadow-sm">
+                <strong>ក.</strong> $2^5 = 2 \times 2 \times 2 \times 2 \times 2 = \mathbf{32}$
+              </div>
+              <div class="bg-white p-3 rounded-lg border shadow-sm">
+                <strong>ខ.</strong> $(-3)^3 = (-3) \times (-3) \times (-3) = \mathbf{-27}$
+              </div>
+              <div class="bg-white p-3 rounded-lg border shadow-sm">
+                <strong>គ.</strong> $(-5)^3 = (-5) \times (-5) \times (-5) = \mathbf{-125}$
+              </div>
+              <div class="bg-white p-3 rounded-lg border shadow-sm">
+                <strong>ឃ.</strong> $(-\frac{2}{3})^4 = \frac{(-2)^4}{3^4} = \mathbf{\frac{16}{81}}$
+              </div>
+              <div class="bg-white p-3 rounded-lg border shadow-sm">
+                <strong>ង.</strong> $(-\frac{4}{7})^3 = \frac{(-4)^3}{7^3} = \mathbf{-\frac{64}{343}}$
+              </div>
+              <div class="bg-white p-3 rounded-lg border shadow-sm">
+                <strong>ច.</strong> $(-\frac{1}{3})^4 = \frac{1}{3^4} = \mathbf{\frac{1}{81}}$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ១ (ម៉ោងទី ១)</span>
+          <span>ស្លាយ ១២</span>
+        </div>
+      </section>
+
+      <!-- Slide 13: Part 1 Homework & Wrap-up -->
+      <section class="slide" data-slide="13" data-part="1">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ១</span>
+            <span class="font-moul text-sm text-white">ជំហានទី៥ ៖ កិច្ចការផ្ទះ និងបណ្តាំផ្ញើ (៥ នាទី)</span>
+          </div>
+          <span class="text-xs text-sky-200">បញ្ចប់ម៉ោងទី១</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-2 gap-5">
+            <div class="math-card note space-y-2">
+              <h4 class="font-bold text-xs text-amber-900 flex items-center gap-2">
+                <i class="fa-solid fa-house-laptop text-amber-600"></i> កិច្ចការផ្ទះ (Homework)
+              </h4>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                សូមប្អូនៗធ្វើលំហាត់ក្នុង <strong>សន្លឹកកិច្ចការទី១ (លំហាត់ ១ ដល់ ៣)</strong>៖
+              </p>
+              <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+                <li>លំហាត់ទី១៖ គណនាតម្លៃនៃស្វ័យគុណ $(-1)^5, (-1)^6, (-2)^5, -2^5, (-3)^3$</li>
+                <li>លំហាត់ទី២៖ គណនាកន្សោម $7^2 + (-5)^3, (-3)^4 - 6^2$</li>
+                <li>លំហាត់ទី៣៖ គណនាផលគុណ $122^{-10} \times 122^4$ និង $(-3yx^3)(5y^2 x^{10})$</li>
+              </ul>
+            </div>
+
+            <div class="math-card highlight space-y-3">
+              <h4 class="font-bold text-xs text-brand-800 flex items-center gap-2">
+                <i class="fa-solid fa-bell text-brand-600"></i> បណ្តាំផ្ញើសម្រាប់ម៉ោងបន្ទាប់
+              </h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                ម៉ោងបន្ទាប់ យើងនឹងសិក្សាអំពី <strong>៣. វិធីចែកស្វ័យគុណ</strong> និង <strong>៤.១ ស្វ័យគុណនៃស្វ័យគុណ</strong>។
+              </p>
+              <div class="bg-brand-50 p-3 rounded-lg border border-brand-200 text-xs text-brand-900">
+                💡 <strong>សំណួរគន្លឹះគិតទុកមុន៖</strong> បើគុណស្វ័យគុណយើងយកនិទស្សន្តបូកគ្នា ចុះបើចែកស្វ័យគុណ តើយើងត្រូវធ្វើដូចម្តេចចំពោះនិទស្សន្ត?
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ១ (ម៉ោងទី ១)</span>
+          <span>ស្លាយ ១៣</span>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- PART 2: SLIDES 14 - 19                                   -->
+      <!-- ======================================================== -->
+
+      <!-- Slide 14: Part 2 Header & Objectives -->
+      <section class="slide" data-slide="14" data-part="2">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-emerald-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ២</span>
+            <span class="font-moul text-sm text-white">ម៉ោងទី ២ ៖ វិធីចែកស្វ័យគុណ និងស្វ័យគុណនៃស្វ័យគុណ</span>
+          </div>
+          <span class="text-xs text-sky-200">រយៈពេល ៨៥ នាទី</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-brain text-amber-500"></i> វិជ្ជាសម្បទា
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                សិស្សបង្ហាញពីវិធីចែកស្វ័យគុណដែលមាននិទស្សន្តជាចំនួនគត់រ៉ឺឡាទីប និងលក្ខណៈនៃស្វ័យគុណនៃស្វ័យគុណតាមរយៈឧទាហរណ៍បានត្រឹមត្រូវ។
+              </p>
+            </div>
+
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-pen-ruler text-emerald-500"></i> បំណិនសម្បទា
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                សិស្សចេះធ្វើប្រមាណវិធីចែកស្វ័យគុណ ទាញរកលក្ខណៈ $a^0 = 1$ និង $a^{-n} = \frac{1}{a^n}$ ព្រមទាំងគណនា $(a^m)^n$ បានត្រឹមត្រូវ។
+              </p>
+            </div>
+
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-users text-blue-500"></i> ចរិយាសម្បទា
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                មានទម្លាប់សិក្សាជាក្រុម ធ្វើការពិភាក្សាដោះស្រាយលំហាត់ជាដៃគូ និងសហការគ្នាយ៉ាងសកម្មក្នុងថ្នាក់រៀន។
+              </p>
+            </div>
+          </div>
+
+          <div class="math-card">
+            <span class="font-bold text-xs text-brand-800 block mb-1">ជំហានទី២៖ រំលឹកមេរៀនចាស់ (៧ នាទី)</span>
+            <div class="bg-slate-50 p-3 rounded border text-xs flex items-center justify-between">
+              <span>ដើម្បីគុណស្វ័យគុណដែលមានគោលដូចគ្នា តើយើងត្រូវធ្វើដូចម្តេច?</span>
+              <span class="font-bold text-brand-700 bg-white px-3 py-1 rounded border border-brand-200">
+                រក្សាទុកគោលនៅដដែល ហើយបូកនិទស្សន្ត៖ $a^m \cdot a^n = a^{m+n}$
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ២ (ម៉ោងទី ២)</span>
+          <span>ស្លាយ ១៤</span>
+        </div>
+      </section>
+
+      <!-- Slide 15: Division of Powers -->
+      <section class="slide" data-slide="15" data-part="2">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-emerald-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ២</span>
+            <span class="font-moul text-sm text-white">៣. វិធីចែកស្វ័យគុណដែលមាននិទស្សន្តជាចំនួនគត់រ៉ឺឡាទីប</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ១៦</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <div class="font-bold text-xs text-brand-800">ឧទាហរណ៍បំផុស៖</div>
+            <div class="grid grid-cols-2 gap-3 text-xs mt-2">
+              <div class="bg-white p-2.5 rounded border">
+                $\frac{2^7}{2^4} = \frac{2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 \cdot 2}{2 \cdot 2 \cdot 2 \cdot 2} = 2 \cdot 2 \cdot 2 = 2^{7-4} = \mathbf{2^3 = 8}$
+              </div>
+              <div class="bg-white p-2.5 rounded border">
+                $\frac{3^7}{3^5} = \frac{3 \cdot 3 \dots (7 \text{កត្តា})}{3 \cdot 3 \dots (5 \text{កត្តា})} = 3 \cdot 3 = 3^{7-5} = \mathbf{3^2 = 9}$
+              </div>
+            </div>
+          </div>
+
+          <!-- Formula Card -->
+          <div class="math-card formula text-center py-4">
+            <h4 class="font-moul text-sm text-blue-900 mb-1">ជាទូទៅ (ទ្រឹស្តីបទវិធីចែក)</h4>
+            <p class="text-xs text-slate-700 mb-3">
+              ដើម្បីចែកស្វ័យគុណដែលមាន <strong>គោលដូចគ្នា</strong> គេត្រូវ <strong>រក្សាទុកគោលឱ្យនៅដដែល</strong> ហើយយក <strong>និទស្សន្តដកនិទស្សន្ត</strong>។
+            </p>
+            <div class="text-2xl font-bold text-brand-900 bg-white py-2 px-8 rounded-lg inline-block border border-blue-300 shadow-md">
+              $$\frac{a^m}{a^n} = a^{m-n} \quad (a \neq 0)$$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ២ (ម៉ោងទី ២)</span>
+          <span>ស្លាយ ១៥</span>
+        </div>
+      </section>
+
+      <!-- Slide 16: Zero & Negative Exponents -->
+      <section class="slide" data-slide="16" data-part="2">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-emerald-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ២</span>
+            <span class="font-moul text-sm text-white">សម្គាល់សំខាន់៖ ស្វ័យគុណសូន្យ និងនិទស្សន្តអវិជ្ជមាន</span>
+          </div>
+          <span class="text-xs text-sky-200">លក្ខណៈគ្រឹះ</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-2 gap-5">
+            <!-- a^0 = 1 -->
+            <div class="math-card note space-y-3">
+              <h4 class="font-bold text-xs text-amber-900 flex items-center gap-2">
+                <i class="fa-solid fa-certificate text-amber-500"></i> ១. ស្វ័យគុណសូន្យ ($m = n$)
+              </h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                ពិនិត្យឧទាហរណ៍៖ $\frac{a^4}{a^4} = 1$ ឬតាមរូបមន្ត $\frac{a^4}{a^4} = a^{4-4} = a^0$
+              </p>
+              <div class="p-3 bg-white rounded-lg border border-amber-300 text-center">
+                <span class="text-xl font-bold text-brand-900">$$a^0 = 1 \quad (a \neq 0)$$</span>
+                <p class="text-[11px] text-slate-500 mt-1">គ្រប់ចំនួនខុសពីសូន្យ លើកជាស្វ័យគុណ ០ ស្មើនឹង ១</p>
+              </div>
+            </div>
+
+            <!-- a^-n = 1/a^n -->
+            <div class="math-card note space-y-3">
+              <h4 class="font-bold text-xs text-amber-900 flex items-center gap-2">
+                <i class="fa-solid fa-arrows-split-up-and-left text-amber-500"></i> ២. និទស្សន្តអវិជ្ជមាន
+              </h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                ពិនិត្យឧទាហរណ៍៖ $\frac{a^2}{a^4} = \frac{1}{a^2}$ ឬ $\frac{a^2}{a^4} = a^{2-4} = a^{-2}$
+              </p>
+              <div class="p-3 bg-white rounded-lg border border-amber-300 text-center">
+                <span class="text-xl font-bold text-brand-900">$$a^{-n} = \frac{1}{a^n} \quad (a \neq 0)$$</span>
+                <p class="text-[11px] text-slate-500 mt-1">និទស្សន្តអវិជ្ជមាន គឺជាចម្រាស់នៃស្វ័យគុណវិជ្ជមាន</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="math-card bg-slate-50 text-xs text-slate-700 flex items-center justify-around">
+            <div>ឧទាហរណ៍៖ $5^0 = 1$</div>
+            <div>$(-2026)^0 = 1$</div>
+            <div>$2^{-3} = \frac{1}{2^3} = \frac{1}{8}$</div>
+            <div>$10^{-2} = \frac{1}{10^2} = 0.01$</div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ២ (ម៉ោងទី ២)</span>
+          <span>ស្លាយ ១៦</span>
+        </div>
+      </section>
+
+      <!-- Slide 17: Division Examples -->
+      <section class="slide" data-slide="17" data-part="2">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-emerald-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ២</span>
+            <span class="font-moul text-sm text-white">លំហាត់គំរូ និងប្រតិបត្តិ វិធីចែក</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ១៦</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="math-card">
+              <span class="font-bold text-xs text-brand-800 block mb-1">គំរូ ក. $\frac{10^8}{10^6}$</span>
+              <div class="text-xs space-y-1 bg-slate-50 p-2 rounded">
+                <div>$= 10^{8-6} = 10^2$</div>
+                <div class="font-bold text-emerald-700 text-sm">$= 100$</div>
+              </div>
+            </div>
+
+            <div class="math-card">
+              <span class="font-bold text-xs text-brand-800 block mb-1">គំរូ ខ. $\frac{(-2)^6}{(-2)^5}$</span>
+              <div class="text-xs space-y-1 bg-slate-50 p-2 rounded">
+                <div>$= (-2)^{6-5} = (-2)^1$</div>
+                <div class="font-bold text-red-600 text-sm">$= -2$</div>
+              </div>
+            </div>
+
+            <div class="math-card">
+              <span class="font-bold text-xs text-brand-800 block mb-1">គំរូ គ. $\frac{\frac{5}{4}x^3 y^8}{-5 x y^{-2}}$</span>
+              <div class="text-xs space-y-1 bg-slate-50 p-2 rounded">
+                <div>$= (\frac{5/4}{-5})(x^{3-1})(y^{8-(-2)})$</div>
+                <div class="font-bold text-emerald-700 text-sm">$= -\frac{1}{4}x^2 y^{10}$</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Box -->
+          <div class="math-card practice">
+            <h5 class="font-bold text-xs text-emerald-900 mb-2">ប្រតិបត្តិ (សិស្សអនុវត្តជាដៃគូ)៖</h5>
+            <div class="grid grid-cols-4 gap-2 text-xs">
+              <div class="p-2 bg-white rounded border"><strong>ក.</strong> $\frac{x^9}{x^4} = \mathbf{x^5}$</div>
+              <div class="p-2 bg-white rounded border"><strong>ខ.</strong> $\frac{(3/2)^2}{(3/2)^4} = (\frac{3}{2})^{-2} = \mathbf{\frac{4}{9}}$</div>
+              <div class="p-2 bg-white rounded border"><strong>គ.</strong> $\frac{9^9}{9^9} = \mathbf{1}$</div>
+              <div class="p-2 bg-white rounded border"><strong>ឃ.</strong> $(\frac{3yx^9}{-15y^5 x^4})^0 = \mathbf{1}$</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ២ (ម៉ោងទី ២)</span>
+          <span>ស្លាយ ១៧</span>
+        </div>
+      </section>
+
+      <!-- Slide 18: Power of a Power -->
+      <section class="slide" data-slide="18" data-part="2">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-emerald-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ២</span>
+            <span class="font-moul text-sm text-white">៤.១ ស្វ័យគុណនៃស្វ័យគុណ</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ១៧</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <div class="font-bold text-xs text-brand-800">ឧទាហរណ៍៖ សរសេរកន្សោមដោយប្រើនិទស្សន្តតែមួយ</div>
+            <div class="grid grid-cols-2 gap-3 text-xs mt-2">
+              <div class="bg-white p-2.5 rounded border">
+                <strong>ក.</strong> $(2^3)^4 = 2^3 \cdot 2^3 \cdot 2^3 \cdot 2^3 = 2^{3+3+3+3} = 2^{3 \times 4} = \mathbf{2^{12}}$
+              </div>
+              <div class="bg-white p-2.5 rounded border">
+                <strong>ខ.</strong> $(5^6)^4 = 5^{6 \times 4} = \mathbf{5^{24}}$
+              </div>
+            </div>
+          </div>
+
+          <!-- Formula -->
+          <div class="math-card formula text-center py-4">
+            <h4 class="font-moul text-sm text-blue-900 mb-1">ជាទូទៅ (ស្វ័យគុណនៃស្វ័យគុណ)</h4>
+            <div class="text-2xl font-bold text-brand-900 bg-white py-2 px-8 rounded-lg inline-block border border-blue-300 shadow-md">
+              $$(a^m)^n = (a^n)^m = a^{m \cdot n}$$
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">បើ $a$ ជាចំនួនសនិទាន និង $m, n$ ជាចំនួនគត់រ៉ឺឡាទីបខុសពីសូន្យ</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="math-card">
+              <strong>លំហាត់គំរូ៖</strong> $(10^2)^3 = 10^{2 \times 3} = 10^6 = \mathbf{1\,000\,000}$
+            </div>
+            <div class="math-card">
+              <strong>ប្រតិបត្តិ៖</strong> $(a^{-2})^k \cdot (a^k)^5 = a^{-2k} \cdot a^{5k} = \mathbf{a^{3k}}$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ២ (ម៉ោងទី ២)</span>
+          <span>ស្លាយ ១៨</span>
+        </div>
+      </section>
+
+      <!-- Slide 19: Part 2 Homework -->
+      <section class="slide" data-slide="19" data-part="2">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-emerald-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ២</span>
+            <span class="font-moul text-sm text-white">ជំហានទី៤ និងទី៥ ៖ ពង្រឹងពុទ្ធិ និងកិច្ចការផ្ទះ</span>
+          </div>
+          <span class="text-xs text-sky-200">បញ្ចប់ម៉ោងទី២</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <h4 class="font-bold text-xs text-brand-800 mb-2">ពង្រឹងពុទ្ធិ៖ សរសេរកន្សោមដោយមិនប្រើវង់ក្រចក</h4>
+            <div class="grid grid-cols-3 gap-3 text-xs">
+              <div class="bg-white p-2.5 rounded border">ក. $(2a)^2 = 2^2 a^2 = \mathbf{4a^2}$</div>
+              <div class="bg-white p-2.5 rounded border">ខ. $(-6b^2)^2 = (-6)^2 b^4 = \mathbf{36b^4}$</div>
+              <div class="bg-white p-2.5 rounded border">គ. $(-2a^3)^3 = (-2)^3 a^9 = \mathbf{-8a^9}$</div>
+            </div>
+          </div>
+
+          <div class="math-card note space-y-2">
+            <h4 class="font-bold text-xs text-amber-900 flex items-center gap-2">
+              <i class="fa-solid fa-house-laptop text-amber-600"></i> កិច្ចការផ្ទះ (សន្លឹកកិច្ចការទី២)
+            </h4>
+            <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4">
+              <li>លំហាត់ទី១៖ បំពេញប្រអប់ និងគណនាដោយមិនប្រើវង់ក្រចក</li>
+              <li>លំហាត់ទី២៖ សរសេរកន្សោមដោយមិនប្រើនិទស្សន្តអវិជ្ជមាន ($ab^{-2}, (2ab^{-1})^2, \dots$)</li>
+              <li>លំហាត់ទី៣៖ គណនាតម្លៃកន្សោមស្វ័យគុណស្មុគស្មាញ</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ២ (ម៉ោងទី ២)</span>
+          <span>ស្លាយ ១៩</span>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- PART 3: SLIDES 20 - 24                                   -->
+      <!-- ======================================================== -->
+
+      <!-- Slide 20: Part 3 Objectives -->
+      <section class="slide" data-slide="20" data-part="3">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៣</span>
+            <span class="font-moul text-sm text-white">ម៉ោងទី ៣ ៖ ស្វ័យគុណនៃផលគុណ និងផលចែក</span>
+          </div>
+          <span class="text-xs text-sky-200">រយៈពេល ៨៥ នាទី</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2">វិជ្ជាសម្បទា</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                សិស្សកំណត់បាននូវលក្ខណៈស្វ័យគុណនៃផលគុណ $(ab)^n = a^n b^n$ និងស្វ័យគុណនៃផលចែក $(\frac{a}{b})^n = \frac{a^n}{b^n}$ បានត្រឹមត្រូវ។
+              </p>
+            </div>
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2">បំណិនសម្បទា</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                សិស្សចេះអនុវត្តគណនាកន្សោមស្វ័យគុណនៃផលគុណ និងផលចែក ព្រមទាំងសម្រួលកន្សោមពិជគណិតស្មុគស្មាញបានត្រឹមត្រូវ។
+              </p>
+            </div>
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2">ចរិយាសម្បទា</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                មានស្មារតីម៉ត់ចត់ក្នុងការគិតលេខ និងមានកិច្ចសហការល្អជាមួយមិត្តរួមថ្នាក់ក្នុងពេលពិភាក្សាជាក្រុម។
+              </p>
+            </div>
+          </div>
+
+          <div class="math-card bg-slate-50 text-xs">
+            <strong>រំលឹកមេរៀនចាស់៖</strong> 
+            $a^m \cdot a^n = a^{m+n}$ • $\frac{a^m}{a^n} = a^{m-n}$ • $(a^m)^n = a^{mn}$
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៣ (ម៉ោងទី ៣)</span>
+          <span>ស្លាយ ២០</span>
+        </div>
+      </section>
+
+      <!-- Slide 21: Power of a Product -->
+      <section class="slide" data-slide="21" data-part="3">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៣</span>
+            <span class="font-moul text-sm text-white">៤.២ ស្វ័យគុណនៃផលគុណ</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ១៧</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <div class="font-bold text-xs text-brand-800">ឧទាហរណ៍៖ សរសេរកន្សោមដោយប្រើនិទស្សន្តតែមួយ</div>
+            <div class="text-xs space-y-1.5 mt-2 bg-white p-3 rounded border">
+              <div><strong>ក.</strong> $2^3 \times 5^3 = (2 \times 2 \times 2)(5 \times 5 \times 5) = (2 \times 5)(2 \times 5)(2 \times 5) = \mathbf{(2 \times 5)^3 = 10^3}$</div>
+              <div><strong>ខ.</strong> $a^n \cdot b^n = \underbrace{(a \cdot a \dots a)}_{n \text{ កត្តា}} \cdot \underbrace{(b \cdot b \dots b)}_{n \text{ កត្តា}} = \underbrace{(ab)(ab)\dots(ab)}_{n \text{ កត្តា}} = \mathbf{(ab)^n}$</div>
+            </div>
+          </div>
+
+          <!-- Formula -->
+          <div class="math-card formula text-center py-3">
+            <h4 class="font-moul text-sm text-blue-900 mb-1">ជាទូទៅ</h4>
+            <div class="text-2xl font-bold text-brand-900 bg-white py-2 px-8 rounded-lg inline-block border border-blue-300 shadow-md">
+              $$(a \cdot b)^n = a^n \cdot b^n$$
+            </div>
+          </div>
+
+          <!-- Example & Solution -->
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="math-card">
+              <strong>លំហាត់គំរូ ក.</strong> $(3xy^2)^3 = 3^3 \cdot x^3 \cdot (y^2)^3 = \mathbf{27x^3 y^6}$
+            </div>
+            <div class="math-card">
+              <strong>លំហាត់គំរូ ខ.</strong> $(b^3)(b^{2k-1})^3 = b^3 \cdot b^{6k-3} = \mathbf{b^{6k}}$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៣ (ម៉ោងទី ៣)</span>
+          <span>ស្លាយ ២១</span>
+        </div>
+      </section>
+
+      <!-- Slide 22: Power of a Quotient -->
+      <section class="slide" data-slide="22" data-part="3">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៣</span>
+            <span class="font-moul text-sm text-white">៤.៣ ស្វ័យគុណនៃផលចែក</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ១៨</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <div class="font-bold text-xs text-brand-800">ឧទាហរណ៍៖ សរសេរកន្សោមដោយប្រើនិទស្សន្តតែមួយ</div>
+            <div class="text-xs space-y-1 mt-2 bg-white p-2.5 rounded border">
+              <div><strong>ក.</strong> $\frac{2^3}{5^3} = \frac{2 \times 2 \times 2}{5 \times 5 \times 5} = (\frac{2}{5})(\frac{2}{5})(\frac{2}{5}) = \mathbf{(\frac{2}{5})^3}$</div>
+              <div><strong>ខ.</strong> $\frac{a^n}{b^n} = \frac{a \times a \dots a}{b \times b \dots b} = \mathbf{(\frac{a}{b})^n}$</div>
+            </div>
+          </div>
+
+          <!-- Formula -->
+          <div class="math-card formula text-center py-3">
+            <h4 class="font-moul text-sm text-blue-900 mb-1">ជាទូទៅ</h4>
+            <div class="text-2xl font-bold text-brand-900 bg-white py-2 px-8 rounded-lg inline-block border border-blue-300 shadow-md">
+              $$(\frac{a}{b})^n = \frac{a^n}{b^n} \quad (b \neq 0)$$
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="math-card">
+              <strong>លំហាត់គំរូ ក.</strong> $(\frac{3}{4})^3 = \frac{3^3}{4^3} = \mathbf{\frac{27}{64}}$
+            </div>
+            <div class="math-card">
+              <strong>លំហាត់គំរូ ខ.</strong> $(\frac{a^2 b^3}{c^{-2}})^3 = \frac{a^6 b^9}{c^{-6}} = \mathbf{a^6 b^9 c^6}$
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៣ (ម៉ោងទី ៣)</span>
+          <span>ស្លាយ ២២</span>
+        </div>
+      </section>
+
+      <!-- Slide 23: Practice on Quotient Power -->
+      <section class="slide" data-slide="23" data-part="3">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៣</span>
+            <span class="font-moul text-sm text-white">ប្រតិបត្តិ (សម្រួលកន្សោម)</span>
+          </div>
+          <span class="text-xs text-sky-200">អនុវត្តជាដៃគូ</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="math-card practice space-y-2">
+              <span class="font-bold text-xs text-emerald-900 block">ក. $(\frac{-2}{3})^4$</span>
+              <div class="text-xs space-y-1 bg-white p-3 rounded border">
+                <div>$= \frac{(-2)^4}{3^4}$</div>
+                <div class="font-bold text-emerald-700 text-sm">$= \frac{16}{81}$</div>
+              </div>
+            </div>
+
+            <div class="math-card practice space-y-2">
+              <span class="font-bold text-xs text-emerald-900 block">ខ. $(\frac{a^4 b^{-2}}{c^3})^2$</span>
+              <div class="text-xs space-y-1 bg-white p-3 rounded border">
+                <div>$= \frac{a^{4 \times 2} b^{-2 \times 2}}{c^{3 \times 2}} = \frac{a^8 b^{-4}}{c^6}$</div>
+                <div class="font-bold text-emerald-700 text-sm">$= \frac{a^8}{b^4 c^6}$</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="math-card highlight text-xs">
+            <strong class="text-brand-800">សង្ខេបលក្ខណៈទាំង ៤ នៃស្វ័យគុណ៖</strong>
+            <div class="grid grid-cols-4 gap-2 mt-2 text-center font-mono font-bold text-slate-800">
+              <div class="p-2 bg-white rounded border">1. $a^m \cdot a^n = a^{m+n}$</div>
+              <div class="p-2 bg-white rounded border">2. $\frac{a^m}{a^n} = a^{m-n}$</div>
+              <div class="p-2 bg-white rounded border">3. $(a^m)^n = a^{mn}$</div>
+              <div class="p-2 bg-white rounded border">4. $(ab)^n = a^n b^n$</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៣ (ម៉ោងទី ៣)</span>
+          <span>ស្លាយ ២៣</span>
+        </div>
+      </section>
+
+      <!-- Slide 24: Part 3 Homework -->
+      <section class="slide" data-slide="24" data-part="3">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-amber-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៣</span>
+            <span class="font-moul text-sm text-white">ជំហានទី៤ និងទី៥ ៖ ពង្រឹងពុទ្ធិ និងកិច្ចការផ្ទះ</span>
+          </div>
+          <span class="text-xs text-sky-200">បញ្ចប់ម៉ោងទី៣</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <h4 class="font-bold text-xs text-brand-800 mb-2">ពង្រឹងពុទ្ធិ៖ រកតម្លៃក្នុងប្រអប់</h4>
+            <div class="grid grid-cols-3 gap-3 text-xs">
+              <div class="bg-white p-2.5 rounded border">$(3^2)^5 = 3^{\mathbf{10}}$</div>
+              <div class="bg-white p-2.5 rounded border">$(z^3)^9 = z^{\mathbf{27}}$</div>
+              <div class="bg-white p-2.5 rounded border">$\frac{2^6}{3^6} = (\frac{2}{3})^{\mathbf{6}}$</div>
+            </div>
+          </div>
+
+          <div class="math-card note space-y-2">
+            <h4 class="font-bold text-xs text-amber-900 flex items-center gap-2">
+              <i class="fa-solid fa-house-laptop text-amber-600"></i> កិច្ចការផ្ទះ (Homework)
+            </h4>
+            <p class="text-xs text-slate-700">
+              ធ្វើលំហាត់ក្នុង <strong>សៀវភៅពុម្ពទំព័រ ២៥ លំហាត់លេខ ៦ និង ៧</strong> ព្រមទាំងសន្លឹកកិច្ចការទី៣។
+            </p>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៣ (ម៉ោងទី ៣)</span>
+          <span>ស្លាយ ២៤</span>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- PART 4: SLIDES 25 - 29                                   -->
+      <!-- ======================================================== -->
+
+      <!-- Slide 25: Part 4 Objectives -->
+      <section class="slide" data-slide="25" data-part="4">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-purple-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៤</span>
+            <span class="font-moul text-sm text-white">ម៉ោងទី ៤ ៖ ស្វ័យគុណនៃ ១០ និងទម្រង់ស្តង់ដា</span>
+          </div>
+          <span class="text-xs text-sky-200">រយៈពេល ៤៥ នាទី</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2">វិជ្ជាសម្បទា</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                សិស្សបង្ហាញពីវិធីសរសេរស្វ័យគុណនៃ ១០ និងទម្រង់ស្តង់ដា $A \times 10^n$ ($1 \le A < 10$) បានត្រឹមត្រូវ។
+              </p>
+            </div>
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2">បំណិនសម្បទា</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                សិស្សចេះបំប្លែងចំនួនធំខ្លាំង ឬតូចខ្លាំងទៅជាទម្រង់ស្តង់ដា និងធ្វើប្រមាណវិធីគុណ-ចែកដោយរំកិលក្បៀសបានត្រឹមត្រូវ។
+              </p>
+            </div>
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2">ចរិយាសម្បទា</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                យល់ដឹងពីសារៈសំខាន់នៃទម្រង់ស្តង់ដាក្នុងការវាស់វែង និងគណនាក្នុងមុខវិជ្ជារូបវិទ្យា និងគីមីវិទ្យា។
+              </p>
+            </div>
+          </div>
+
+          <div class="math-card bg-slate-50 text-xs">
+            <strong>រំលឹកមេរៀនចាស់៖</strong> 
+            $10^{-1} = 0.1$ • $10^{-2} = 0.01$ • $10^{-3} = 0.001$ • $3.457 \times 10 = 34.57$ • $3.457 \div 10 = 0.3457$
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៤ (ម៉ោងទី ៤)</span>
+          <span>ស្លាយ ២៥</span>
+        </div>
+      </section>
+
+      <!-- Slide 26: Powers of 10 -->
+      <section class="slide" data-slide="26" data-part="4">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-purple-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៤</span>
+            <span class="font-moul text-sm text-white">៤.៤ ស្វ័យគុណនៃ ១០</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ១៩ - ២០</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Positive Powers -->
+            <div class="math-card">
+              <span class="font-bold text-xs text-brand-800 block mb-2">ស្វ័យគុណវិជ្ជមាននៃ ១០៖</span>
+              <ul class="text-xs space-y-1 font-mono">
+                <li>$10^1 = 10$ (សូន្យ ១)</li>
+                <li>$10^2 = 100$ (សូន្យ ២)</li>
+                <li>$10^3 = 1\,000$ (សូន្យ ៣)</li>
+                <li>$10^n = 1\underbrace{000\dots00}_{n \text{ សូន្យ}}$</li>
+              </ul>
+            </div>
+
+            <!-- Negative Powers -->
+            <div class="math-card">
+              <span class="font-bold text-xs text-brand-800 block mb-2">ស្វ័យគុណអវិជ្ជមាននៃ ១០៖</span>
+              <ul class="text-xs space-y-1 font-mono">
+                <li>$10^{-1} = \frac{1}{10} = 0.1$ (១ ខ្ទង់)</li>
+                <li>$10^{-2} = \frac{1}{100} = 0.01$ (២ ខ្ទង់)</li>
+                <li>$10^{-3} = \frac{1}{1000} = 0.001$ (៣ ខ្ទង់)</li>
+                <li>$10^{-n} = \frac{1}{10^n} = 0.\underbrace{00\dots01}_{n \text{ ខ្ទង់}}$</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Decimal Shift Rule -->
+          <div class="math-card formula text-xs leading-relaxed">
+            <strong class="text-blue-900 block font-bold mb-1">វិធានរំកិលក្បៀស៖</strong>
+            <div>• <strong>គុណចំនួនទសភាគនឹង $10^n$៖</strong> ផ្លាស់ទីតាំងក្បៀសទៅខាង <strong>ស្តាំ</strong> ចំនួន $n$ ខ្ទង់ (ឧ. $62.013 \times 10^5 = 6\,201\,300$)</div>
+            <div>• <strong>ចែកចំនួនទសភាគនឹង $10^n$៖</strong> ផ្លាស់ទីតាំងក្បៀសទៅខាង <strong>ឆ្វេង</strong> ចំនួន $n$ ខ្ទង់ (ឧ. $0.57 \div 10^5 = 0.0000057$)</div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៤ (ម៉ោងទី ៤)</span>
+          <span>ស្លាយ ២៦</span>
+        </div>
+      </section>
+
+      <!-- Slide 27: Scientific Notation -->
+      <section class="slide" data-slide="27" data-part="4">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-purple-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៤</span>
+            <span class="font-moul text-sm text-white">៤.៥ ទម្រង់ស្តង់ដានៃស្វ័យគុណ (Scientific Notation)</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ២១</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card formula text-center py-4">
+            <h4 class="font-moul text-sm text-blue-900 mb-1">ទម្រង់ស្តង់ដាទូទៅ</h4>
+            <div class="text-2xl font-bold text-brand-900 bg-white py-2 px-8 rounded-lg inline-block border border-blue-300 shadow-md">
+              $$A \times 10^n \quad \text{ដែល } 1 \le A < 10 \text{ និង } n \in \mathbb{Z}$$
+            </div>
+            <p class="text-xs text-slate-600 mt-2">
+              ទម្រង់ស្តង់ដា គឺជាផលគុណនៃចំនួន $A$ (មានតម្លៃចាប់ពី ១ ដល់ក្រោម ១០) ជាមួយនឹងស្វ័យគុណគោល ១០។
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <!-- Large Numbers (Science) -->
+            <div class="math-card highlight space-y-1.5">
+              <span class="font-bold text-xs text-brand-800 block">១. ចំនួនធំខ្លាំង (ឧទាហរណ៍ក្នុងរូបវិទ្យា)</span>
+              <p class="text-xs text-slate-600">ល្បឿនពន្លឺ៖ $299\,800\,000 \text{ m/s}$</p>
+              <div class="p-2 bg-white rounded border font-mono font-bold text-brand-700 text-xs">
+                $= 2.998 \times 10^8 \text{ m/s}$
+              </div>
+            </div>
+
+            <!-- Small Numbers (Science) -->
+            <div class="math-card highlight space-y-1.5">
+              <span class="font-bold text-xs text-brand-800 block">២. ចំនួនតូចខ្លាំង (ឧទាហរណ៍ក្នុងគីមីវិទ្យា)</span>
+              <p class="text-xs text-slate-600">កាំរបស់អាតូម៖ $0.000\,000\,000\,003 \text{ mm}$</p>
+              <div class="p-2 bg-white rounded border font-mono font-bold text-brand-700 text-xs">
+                $= 3 \times 10^{-12} \text{ mm}$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៤ (ម៉ោងទី ៤)</span>
+          <span>ស្លាយ ២៧</span>
+        </div>
+      </section>
+
+      <!-- Slide 28: Scientific Notation Examples -->
+      <section class="slide" data-slide="28" data-part="4">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-purple-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៤</span>
+            <span class="font-moul text-sm text-white">លំហាត់គំរូទម្រង់ស្តង់ដា</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ២១ - ២២</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="math-card space-y-2">
+              <span class="font-bold text-xs text-brand-800 block">គំរូ ក. សរសេរ $490\,000\,000$ ជាទម្រង់ស្តង់ដា</span>
+              <div class="text-xs space-y-1 bg-slate-50 p-2.5 rounded border">
+                <div>$= 4.9 \times 100\,000\,000$</div>
+                <div class="font-bold text-emerald-700 text-sm">$= 4.9 \times 10^8$</div>
+              </div>
+            </div>
+
+            <div class="math-card space-y-2">
+              <span class="font-bold text-xs text-brand-800 block">គំរូ ខ. សរសេរ $0.000000732$ ជាទម្រង់ស្តង់ដា</span>
+              <div class="text-xs space-y-1 bg-slate-50 p-2.5 rounded border">
+                <div>$= 7.32 \times \frac{1}{10\,000\,000} = 7.32 \times \frac{1}{10^7}$</div>
+                <div class="font-bold text-emerald-700 text-sm">$= 7.32 \times 10^{-7}$</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice -->
+          <div class="math-card practice">
+            <h5 class="font-bold text-xs text-emerald-900 mb-2">ប្រតិបត្តិ (សរសេរជាទម្រង់ស្តង់ដា)៖</h5>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-2.5 bg-white rounded border">
+                <strong>ក.</strong> $37\,000\,000\,000 = \mathbf{3.7 \times 10^{10}}$
+              </div>
+              <div class="p-2.5 bg-white rounded border">
+                <strong>ខ.</strong> $0.000\,000\,000\,075 = \mathbf{7.5 \times 10^{-11}}$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៤ (ម៉ោងទី ៤)</span>
+          <span>ស្លាយ ២៨</span>
+        </div>
+      </section>
+
+      <!-- Slide 29: Part 4 Homework -->
+      <section class="slide" data-slide="29" data-part="4">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-purple-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៤</span>
+            <span class="font-moul text-sm text-white">ជំហានទី៤ និងទី៥ ៖ ពង្រឹងពុទ្ធិ និងកិច្ចការផ្ទះ</span>
+          </div>
+          <span class="text-xs text-sky-200">បញ្ចប់ម៉ោងទី៤</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card note space-y-2">
+            <h4 class="font-bold text-xs text-amber-900 flex items-center gap-2">
+              <i class="fa-solid fa-house-laptop text-amber-600"></i> កិច្ចការផ្ទះ (សន្លឹកកិច្ចការទី៤)
+            </h4>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+              <li>លំហាត់ទី១៖ សរសេរចំនួនជាទម្រង់ស្តង់ដា ($810\,000\,000$, $0.000\,000\,64$, $0.000\,000\,025$)</li>
+              <li>លំហាត់ទី២៖ គណនាផលគុណ និងផលចែកដោយរំកិលក្បៀស</li>
+              <li>លំហាត់ទី៣៖ គណនា $(2.5 \times 10^7)(3 \times 10^5)$ រួចទុកលទ្ធផលជាទម្រង់ស្តង់ដា</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៤ (ម៉ោងទី ៤)</span>
+          <span>ស្លាយ ២៩</span>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- PART 5: SLIDES 30 - 36                                   -->
+      <!-- ======================================================== -->
+
+      <!-- Slide 30: Part 5 Objectives -->
+      <section class="slide" data-slide="30" data-part="5">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-rose-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៥</span>
+            <span class="font-moul text-sm text-white">ម៉ោងទី ៥ ៖ ឬសការេ និងឬសគូបនៃចំនួនគត់រ៉ឺឡាទីប</span>
+          </div>
+          <span class="text-xs text-sky-200">រយៈពេល ៨៥ នាទី</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2">វិជ្ជាសម្បទា</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                សិស្សបកស្រាយបានពីវិធីរក ឬសការេ និង ឬសគូប នៃចំនួនគត់រ៉ឺឡាទីបបានត្រឹមត្រូវតាមរយៈការពិភាក្សាជាដៃគូ។
+              </p>
+            </div>
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2">បំណិនសម្បទា</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                សិស្សចេះធ្វើប្រមាណវិធីរកឬសការេ និងឬសគូបដោយប្រើការបំបែកកត្តាបឋម និងដោយម៉ាស៊ីនគិតលេខបានត្រឹមត្រូវ។
+              </p>
+            </div>
+            <div class="math-card highlight">
+              <div class="font-bold text-xs text-brand-800 mb-2">ចរិយាសម្បទា</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                មានទម្លាប់ក្នុងការគិតលេខម៉ត់ចត់ ច្បាស់លាស់ និងចូលរួមសហការចែករំលែកក្នុងក្រុម។
+              </p>
+            </div>
+          </div>
+
+          <div class="math-card bg-slate-50 text-xs">
+            <strong>រំលឹកមេរៀនចាស់ (៥ នាទី)៖</strong> $3^2 = 9$ និង $3^3 = 27$
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៥ (ម៉ោងទី ៥)</span>
+          <span>ស្លាយ ៣០</span>
+        </div>
+      </section>
+
+      <!-- Slide 31: Square Roots Concept -->
+      <section class="slide" data-slide="31" data-part="5">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-rose-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៥</span>
+            <span class="font-moul text-sm text-white">៤.៦ ឬសការេ និងឬសគូប ➜ ក. ឬសការេ</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ២២</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <div class="font-bold text-xs text-brand-800">ឧទាហរណ៍៖</div>
+            <p class="text-xs text-slate-700 mt-1">
+              $(+4)^2 = (+4)(+4) = 16 \implies 16$ ហៅថាការេនៃ $+4$<br>
+              $(-4)^2 = (-4)(-4) = 16 \implies 16$ ហៅថាការេនៃ $-4$<br>
+              ដូចនេះ ចំនួន $16$ មាន <strong>ឬសការេពីរ</strong> គឺ $+4$ និង $-4$។ កំណត់សរសេរ៖ $\sqrt{16} = 4$ និង $-\sqrt{16} = -4$
+            </p>
+          </div>
+
+          <!-- Definition -->
+          <div class="math-card formula text-center py-3">
+            <h4 class="font-moul text-sm text-blue-900 mb-1">ជាទូទៅ</h4>
+            <div class="text-xl font-bold text-brand-900 bg-white py-1.5 px-6 rounded-lg inline-block border border-blue-300">
+              $$\text{បើ } x \text{ ជាឬសការេនៃ } a \ge 0 \implies x^2 = a$$
+            </div>
+          </div>
+
+          <!-- Properties -->
+          <div class="grid grid-cols-3 gap-3 text-xs">
+            <div class="p-3 bg-white rounded border border-slate-200">
+              <strong class="text-brand-800">ចំនួនវិជ្ជមាន $a > 0$</strong>
+              <p class="text-slate-600 mt-1">មានឬសការេពីរផ្ទុយគ្នា៖ $+\sqrt{a}$ និង $-\sqrt{a}$</p>
+            </div>
+            <div class="p-3 bg-white rounded border border-slate-200">
+              <strong class="text-brand-800">ចំនួនសូន្យ $0$</strong>
+              <p class="text-slate-600 mt-1">មានឬសការេតែមួយគត់គឺ $0$ ($\sqrt{0} = 0$)</p>
+            </div>
+            <div class="p-3 bg-white rounded border border-slate-200">
+              <strong class="text-red-700">ចំនួនអវិជ្ជមាន $a < 0$</strong>
+              <p class="text-slate-600 mt-1"><strong>គ្មានឬសការេទេ</strong> ក្នុងសំណុំចំនួនពិត</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៥ (ម៉ោងទី ៥)</span>
+          <span>ស្លាយ ៣១</span>
+        </div>
+      </section>
+
+      <!-- Slide 32: Square Root Problem Example -->
+      <section class="slide" data-slide="32" data-part="5">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-rose-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៥</span>
+            <span class="font-moul text-sm text-white">លំហាត់គំរូ ឬសការេ (ធរណីមាត្រ)</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ២៣</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-3 gap-4 items-center">
+            <div class="col-span-2 math-card space-y-2">
+              <h4 class="font-bold text-xs text-brand-800">លំហាត់គំរូទី២៖</h4>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                ការេមួយមានផ្ទៃក្រឡា $121\text{ dm}^2$ ។ គណនារង្វាស់ជ្រុងនៃការេនោះ។
+              </p>
+
+              <div class="bg-slate-50 p-3 rounded-lg border text-xs space-y-1.5">
+                <div class="font-semibold text-brand-700">ដំណោះស្រាយ៖</div>
+                <div>• តាង $x > 0$ ជារង្វាស់ជ្រុងនៃការេ និង $S$ ជាផ្ទៃក្រឡា</div>
+                <div>• គេបាន $S = x^2 \implies x^2 = 121\text{ dm}^2$</div>
+                <div>• $x = \sqrt{121} = \sqrt{11^2} = 11$</div>
+                <div class="font-bold text-emerald-700 text-sm">ដូចនេះ រង្វាស់ជ្រុងនៃការេគឺ $11\text{ dm}$</div>
+              </div>
+            </div>
+
+            <!-- Square visual diagram -->
+            <div class="math-card flex flex-col items-center justify-center p-4">
+              <div class="w-36 h-36 border-2 border-brand-700 bg-sky-50 flex items-center justify-center relative shadow-sm">
+                <span class="font-bold text-xs text-brand-900">$S = 121\text{ dm}^2$</span>
+                <span class="absolute -bottom-5 text-xs font-semibold text-slate-600">ជ្រុង $x$</span>
+                <span class="absolute -right-5 text-xs font-semibold text-slate-600">ជ្រុង $x$</span>
+              </div>
+              <span class="text-[10px] text-slate-400 mt-6">រូបភាពការេស្មើជ្រុង</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៥ (ម៉ោងទី ៥)</span>
+          <span>ស្លាយ ៣២</span>
+        </div>
+      </section>
+
+      <!-- Slide 33: Cube Roots -->
+      <section class="slide" data-slide="33" data-part="5">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-rose-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៥</span>
+            <span class="font-moul text-sm text-white">ខ. ឬសគូបនៃចំនួនគត់រ៉ឺឡាទីប</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ២៣ - ២៤</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <div class="font-bold text-xs text-brand-800">ឧទាហរណ៍៖</div>
+            <div class="grid grid-cols-2 gap-3 text-xs mt-1.5">
+              <div class="bg-white p-2.5 rounded border">
+                $(+2)^3 = (+2)(+2)(+2) = +8 \implies \mathbf{\sqrt[3]{8} = +2}$
+              </div>
+              <div class="bg-white p-2.5 rounded border">
+                $(-2)^3 = (-2)(-2)(-2) = -8 \implies \mathbf{\sqrt[3]{-8} = -2}$
+              </div>
+            </div>
+          </div>
+
+          <!-- Definition -->
+          <div class="math-card formula text-center py-3">
+            <h4 class="font-moul text-sm text-blue-900 mb-1">ជាទូទៅ (ឬសគូប)</h4>
+            <div class="text-xl font-bold text-brand-900 bg-white py-1.5 px-6 rounded-lg inline-block border border-blue-300">
+              $$\text{បើ } x \text{ ជាឬសគូបនៃ } a \implies x^3 = a \quad (\text{កំណត់សរសេរ } x = \sqrt[3]{a})$$
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="math-card note text-xs space-y-1.5">
+              <strong class="text-amber-900 block font-bold">សម្គាល់សំខាន់៖</strong>
+              <div>• ចំនួនគត់រ៉ឺឡាទីបមាន <strong>ឬសគូបតែមួយគត់</strong></div>
+              <div>• ឬសគូបនៃចំនួនវិជ្ជមាន ជាចំនួនវិជ្ជមាន ($\sqrt[3]{27} = 3$)</div>
+              <div>• ឬសគូបនៃចំនួនអវិជ្ជមាន ជាចំនួនអវិជ្ជមាន ($\sqrt[3]{-27} = -3$)</div>
+            </div>
+
+            <!-- Cube Problem -->
+            <div class="math-card text-xs space-y-1">
+              <strong class="text-brand-800 block font-bold">លំហាត់គំរូ (មាឌគូប)៖</strong>
+              <p class="text-slate-600">គូបមួយមានមាឌ $125\text{ cm}^3$ ។ រកប្រវែងទ្រនុង (ជ្រុង) គូបនោះ។</p>
+              <div class="font-semibold text-emerald-700 mt-1">
+                ➜ $V = x^3 = 125 \implies x = \sqrt[3]{125} = \mathbf{5\text{ cm}}$
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៥ (ម៉ោងទី ៥)</span>
+          <span>ស្លាយ ៣៣</span>
+        </div>
+      </section>
+
+      <!-- Slide 34: Methods to Calculate Square Roots -->
+      <section class="slide" data-slide="34" data-part="5">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-rose-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៥</span>
+            <span class="font-moul text-sm text-white">គ. អនុវត្តវិធីគណនាឬសការេ និងម៉ាស៊ីនគិតលេខ</span>
+          </div>
+          <span class="text-xs text-sky-200">សៀវភៅពុម្ពទំព័រ ២៤</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="grid grid-cols-3 gap-4">
+            <!-- Method 1 -->
+            <div class="math-card space-y-2">
+              <span class="font-bold text-xs text-brand-800 block border-b pb-1">របៀបទី ១ ៖ បំបែកជាកត្តាបឋម</span>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                គណនាឬសការេនៃ $225$៖<br>
+                $225 = 3^2 \times 5^2 \times 1$<br>
+                $\sqrt{225} = \sqrt{3^2 \times 5^2}$<br>
+                $= 3 \times 5 = \mathbf{15}$
+              </p>
+            </div>
+
+            <!-- Method 2 -->
+            <div class="math-card space-y-2">
+              <span class="font-bold text-xs text-brand-800 block border-b pb-1">របៀបទី ២ ៖ ចែកជាសង្កាត់ពីរខ្ទង់</span>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                ចែកជាសង្កាត់ពីរខ្ទង់ពីស្តាំទៅឆ្វេង៖ $\overline{2}\overline{25}$<br>
+                • សង្កាត់ទី១៖ $1^2 \le 2 \implies 1$<br>
+                • សំណល់ $1$ ទម្លាក់ $25 \implies 125$<br>
+                • $25 \times 5 = 125 \implies \mathbf{15}$
+              </p>
+            </div>
+
+            <!-- Method 3 -->
+            <div class="math-card space-y-2">
+              <span class="font-bold text-xs text-brand-800 block border-b pb-1">របៀបទី ៣ ៖ ម៉ាស៊ីនគិតលេខ</span>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                • ចុចលេខ <kbd class="px-1.5 py-0.5 bg-slate-200 rounded font-mono">225</kbd><br>
+                • ចុចសញ្ញា <kbd class="px-1.5 py-0.5 bg-amber-200 font-bold rounded">$\sqrt{}$</kbd><br>
+                • ចុច <kbd class="px-1.5 py-0.5 bg-slate-200 rounded font-mono">=</kbd><br>
+                ➜ ឃើញលទ្ធផល៖ <strong class="text-emerald-700">15</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="math-card practice text-xs">
+            <strong>ប្រតិបត្តិ៖</strong> $\sqrt{625} = \mathbf{25}$ • $\sqrt{3249} = \mathbf{57}$ • $\sqrt[3]{-128 \times 108} = \sqrt[3]{-13824} = \mathbf{-24}$
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៥ (ម៉ោងទី ៥)</span>
+          <span>ស្លាយ ៣៤</span>
+        </div>
+      </section>
+
+      <!-- Slide 35: Part 5 Consolidation & Homework -->
+      <section class="slide" data-slide="35" data-part="5">
+        <div class="slide-header">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 bg-rose-400 text-brand-950 font-bold text-xs rounded">ផ្នែកទី ៥</span>
+            <span class="font-moul text-sm text-white">ជំហានទី៤ និងទី៥ ៖ ពង្រឹងពុទ្ធិ និងកិច្ចការផ្ទះ</span>
+          </div>
+          <span class="text-xs text-sky-200">បញ្ចប់ម៉ោងទី៥</span>
+        </div>
+
+        <div class="slide-content space-y-4">
+          <div class="slide-watermark"></div>
+
+          <div class="math-card highlight">
+            <h4 class="font-bold text-xs text-brand-800 mb-2">ពង្រឹងពុទ្ធិ៖ រកតម្លៃ $x$</h4>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="bg-white p-2.5 rounded border">ក. $x^2 = 196 \implies x = \pm\sqrt{196} = \mathbf{\pm 14}$</div>
+              <div class="bg-white p-2.5 rounded border">ខ. ការេមួយមានផ្ទៃក្រឡា $2.25\text{ m}^2 \implies x = \sqrt{2.25} = \mathbf{1.5\text{ m}}$</div>
+            </div>
+          </div>
+
+          <div class="math-card note space-y-2">
+            <h4 class="font-bold text-xs text-amber-900 flex items-center gap-2">
+              <i class="fa-solid fa-house-laptop text-amber-600"></i> កិច្ចការផ្ទះ និងបណ្តាំផ្ញើ
+            </h4>
+            <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4">
+              <li>ធ្វើលំហាត់ក្នុងសន្លឹកកិច្ចការទី៥ (លំហាត់ទី១ និងទី២)</li>
+              <li>រំលឹកទ្រឹស្តីបទ និងលក្ខណៈនៃស្វ័យគុណទាំងអស់ក្នុងមេរៀនទី២ ដើម្បីត្រៀមប្រឡងប្រចាំខែ</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>វិទ្យាល័យព្រះយុគន្ធរ (NGS) • ផ្នែកទី ៥ (ម៉ោងទី ៥)</span>
+          <span>ស្លាយ ៣៥</span>
+        </div>
+      </section>
+
+      <!-- ======================================================== -->
+      <!-- SLIDE 36: CONCLUSION & THANK YOU                         -->
+      <!-- ======================================================== -->
+      <section class="slide" data-slide="36" data-part="outro">
+        <div class="flex flex-col items-center justify-center h-full w-full bg-gradient-to-br from-[#0e4b68] via-[#145171] to-[#082a3b] text-white p-8 relative overflow-hidden text-center">
+          <div class="slide-watermark" style="opacity: 0.18;"></div>
+
+          <div class="relative z-10 space-y-5 max-w-2xl">
+            <img src="images/school_logo_clean.png" alt="Preah Yukunthor NGS" class="w-24 h-24 rounded-full mx-auto p-1 bg-white shadow-2xl border-2 border-amber-400">
+
+            <div>
+              <span class="text-amber-400 font-semibold text-xs tracking-wider uppercase">បញ្ចប់មេរៀនទី ២ ៖ ស្វ័យគុណ</span>
+              <h2 class="font-moul text-3xl text-white mt-2 leading-relaxed">
+                សូមអរគុណប្អូនៗទាំងអស់គ្នា!
+              </h2>
+              <p class="text-sky-200 text-xs mt-1">ដែលបានខិតខំយកចិត្តទុកដាក់រៀនសូត្រ និងសហការយ៉ាងសកម្ម</p>
+            </div>
+
+            <div class="inline-block bg-white/10 backdrop-blur-md px-6 py-3 rounded-2xl border border-white/20 shadow-xl">
+              <div class="font-moul text-base text-amber-300">អ្នកគ្រូ ថោង សុភារី</div>
+              <div class="text-xs text-sky-100 mt-0.5">គ្រូបង្រៀនគណិតវិទ្យាកម្រិតមូលដ្ឋាន</div>
+              <div class="text-[11px] text-amber-200/90 mt-1">វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)</div>
+            </div>
+
+            <div class="pt-4 flex items-center justify-center gap-3">
+              <button onclick="goToSlide(1)" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-brand-950 font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-2">
+                <i class="fa-solid fa-rotate-left"></i> ចាប់ផ្តើមពីដើម
+              </button>
+              <a href="../index.html" class="px-4 py-2 bg-white/20 hover:bg-white/30 text-white font-medium text-xs rounded-xl border border-white/30 transition flex items-center gap-2">
+                <i class="fa-solid fa-table-columns"></i> ផ្ទាំងគ្រប់គ្រងគ្រូ (Dashboard)
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- BOTTOM CONTROLS & NAVIGATION -->
+  <footer id="bottom-toolbar" class="h-12 bg-slate-900 border-t border-slate-800 flex items-center justify-between px-6 z-50">
+    <div class="flex items-center space-x-2">
+      <button onclick="prevSlide()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+        <i class="fa-solid fa-chevron-left"></i> <span>ថយក្រោយ (Prev)</span>
+      </button>
+      <button onclick="nextSlide()" class="px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+        <span>បន្ទាប់ (Next)</span> <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Quick Slider / Progress Bar -->
+    <div class="w-1/3 flex items-center gap-3">
+      <input type="range" id="slide-range" min="1" max="36" value="1" oninput="goToSlide(parseInt(this.value))" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-400">
+    </div>
+
+    <div class="text-xs text-slate-400 flex items-center gap-3">
+      <span>ប្រើគ្រាប់ចុច <strong>←</strong> / <strong>→</strong> ឬ <strong>Space</strong></span>
+    </div>
+  </footer>
+
+  <!-- THUMBNAILS DRAWER MODAL -->
+  <div id="drawer-thumbnails" class="fixed inset-0 bg-black/70 z-50 hidden backdrop-blur-sm flex justify-end">
+    <div class="w-80 md:w-96 bg-slate-900 h-full p-4 flex flex-col border-l border-slate-800 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-list text-amber-400"></i> បញ្ជីស្លាយមេរៀន (៣៦ ស្លាយ)
+        </h3>
+        <button onclick="toggleThumbnails()" class="text-slate-400 hover:text-white text-base">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto space-y-2 py-3 pr-1" id="thumbnails-list">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT CONTROLLER -->
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 36;
+    const slides = document.querySelectorAll('.slide');
+    const indicator = document.getElementById('slide-indicator');
+    const range = document.getElementById('slide-range');
+
+    const slideTitles = [
+      "គម្របមេរៀន & ប្រវត្តិរូបអ្នកគ្រូ ថោង សុភារី",
+      "សៀវភៅសិក្សាគោល គណិតវិទ្យា៨ (ទំព័រ ១៣-២៤)",
+      "រចនាសម្ព័ន្ធមេរៀនចែកជា ៥ ម៉ោងបង្រៀន",
+      // Part 1
+      "[ម៉ោងទី១] វត្ថុបំណងមេរៀន និងដំណើរការបង្រៀន",
+      "[ម៉ោងទី១] ជំហានទី២៖ រំលឹកមេរៀនចាស់",
+      "[ម៉ោងទី១] ១. សញ្ញាណស្វ័យគុណ (គោល & និទស្សន្ត)",
+      "[ម៉ោងទី១] និយមន័យនៃស្វ័យគុណ និងសម្គាល់",
+      "[ម៉ោងទី១] លំហាត់គំរូទី១ និងទី២",
+      "[ម៉ោងទី១] ប្រតិបត្តិ (សរសេរ និងគណនាតម្លៃ)",
+      "[ម៉ោងទី១] ២. វិធីគុណស្វ័យគុណ (a^m · a^n = a^{m+n})",
+      "[ម៉ោងទី១] លំហាត់គំរូវិធីគុណ និងដំណោះស្រាយ",
+      "[ម៉ោងទី១] ជំហានទី៤៖ ពង្រឹងពុទ្ធិ",
+      "[ម៉ោងទី១] ជំហានទី៥៖ កិច្ចការផ្ទះ និងបណ្តាំផ្ញើ",
+      // Part 2
+      "[ម៉ោងទី២] វត្ថុបំណង & វិធីចែកស្វ័យគុណ",
+      "[ម៉ោងទី២] ៣. វិធីចែកស្វ័យគុណ (a^m / a^n = a^{m-n})",
+      "[ម៉ោងទី២] ស្វ័យគុណសូន្យ (a^0=1) & និទស្សន្តអវិជ្ជមាន",
+      "[ម៉ោងទី២] លំហាត់គំរូ និងប្រតិបត្តិវិធីចែក",
+      "[ម៉ោងទី២] ៤.១ ស្វ័យគុណនៃស្វ័យគុណ ((a^m)^n = a^{mn})",
+      "[ម៉ោងទី២] ពង្រឹងពុទ្ធិ និងកិច្ចការផ្ទះ (សន្លឹកទី២)",
+      // Part 3
+      "[ម៉ោងទី៣] វត្ថុបំណង & រំលឹកមេរៀនចាស់",
+      "[ម៉ោងទី៣] ៤.២ ស្វ័យគុណនៃផលគុណ ((ab)^n = a^n b^n)",
+      "[ម៉ោងទី៣] ៤.៣ ស្វ័យគុណនៃផលចែក ((a/b)^n = a^n / b^n)",
+      "[ម៉ោងទី៣] ប្រតិបត្តិ និងសង្ខេបលក្ខណៈទាំង៤",
+      "[ម៉ោងទី៣] ពង្រឹងពុទ្ធិ និងកិច្ចការផ្ទះ (ទំព័រ ២៥)",
+      // Part 4
+      "[ម៉ោងទី៤] វត្ថុបំណង ស្វ័យគុណនៃ ១០ & ស្តង់ដា",
+      "[ម៉ោងទី៤] ៤.៤ ស្វ័យគុណនៃ ១០ និងវិធានរំកិលក្បៀស",
+      "[ម៉ោងទី៤] ៤.៥ ទម្រង់ស្តង់ដា (Scientific Notation)",
+      "[ម៉ោងទី៤] លំហាត់គំរូទម្រង់ស្តង់ដា & ប្រតិបត្តិ",
+      "[ម៉ោងទី៤] ពង្រឹងពុទ្ធិ និងកិច្ចការផ្ទះ (សន្លឹកទី៤)",
+      // Part 5
+      "[ម៉ោងទី៥] វត្ថុបំណង ឬសការេ និងឬសគូប",
+      "[ម៉ោងទី៥] ៤.៦ ក. ឬសការេនៃចំនួនគត់រ៉ឺឡាទីប",
+      "[ម៉ោងទី៥] លំហាត់គំរូធរណីមាត្រ (ផ្ទៃក្រឡាការេ)",
+      "[ម៉ោងទី៥] ខ. ឬសគូបនៃចំនួនគត់រ៉ឺឡាទីប",
+      "[ម៉ោងទី៥] គ. វិធីគណនាឬសការេ ៣ របៀប",
+      "[ម៉ោងទី៥] ពង្រឹងពុទ្ធិ និងកិច្ចការផ្ទះ (សន្លឹកទី៥)",
+      // Outro
+      "បញ្ចប់មេរៀនទី២ និងថ្លែងអំណរគុណ"
+    ];
+
+    function showSlide(index) {
+      if (index < 1) index = 1;
+      if (index > totalSlides) index = totalSlides;
+      currentSlide = index;
+
+      slides.forEach((slide) => {
+        slide.classList.remove('active');
+        if (parseInt(slide.getAttribute('data-slide')) === currentSlide) {
+          slide.classList.add('active');
+        }
+      });
+
+      indicator.innerText = `ស្លាយ ${currentSlide} / ${totalSlides}`;
+      range.value = currentSlide;
+
+      // Update part button states
+      const activeSlideEl = document.querySelector(`.slide[data-slide="${currentSlide}"]`);
+      if (activeSlideEl) {
+        const part = activeSlideEl.getAttribute('data-part');
+        updatePartPill(part);
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        showSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        showSlide(currentSlide - 1);
+      }
+    }
+
+    function goToSlide(num) {
+      showSlide(num);
+    }
+
+    function filterPart(part) {
+      document.querySelectorAll('.part-pill').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(`btn-part-${part}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (part === 'all') {
+        goToSlide(1);
+      } else if (part === 1) {
+        goToSlide(4);
+      } else if (part === 2) {
+        goToSlide(14);
+      } else if (part === 3) {
+        goToSlide(20);
+      } else if (part === 4) {
+        goToSlide(25);
+      } else if (part === 5) {
+        goToSlide(30);
+      }
+    }
+
+    function updatePartPill(part) {
+      document.querySelectorAll('.part-pill').forEach(btn => btn.classList.remove('active'));
+      if (part === 'intro') {
+        document.getElementById('btn-part-all').classList.add('active');
+      } else {
+        const btn = document.getElementById(`btn-part-${part}`);
+        if (btn) btn.classList.add('active');
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.log(err.message);
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    function toggleThumbnails() {
+      const drawer = document.getElementById('drawer-thumbnails');
+      drawer.classList.toggle('hidden');
+    }
+
+    // Build thumbnails
+    const thumbList = document.getElementById('thumbnails-list');
+    slideTitles.forEach((title, idx) => {
+      const num = idx + 1;
+      const item = document.createElement('div');
+      item.className = 'p-2 rounded bg-slate-800 hover:bg-brand-700 text-xs text-slate-200 cursor-pointer transition flex items-center justify-between border border-slate-700';
+      item.innerHTML = `
+        <span class="truncate"><strong class="text-amber-400 mr-2">${num}.</strong> ${title}</span>
+        <i class="fa-solid fa-arrow-right text-[10px] text-slate-500"></i>
+      `;
+      item.onclick = () => {
+        goToSlide(num);
+        toggleThumbnails();
+      };
+      thumbList.appendChild(item);
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        prevSlide();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullScreen();
+      } else if (e.key === 'Escape') {
+        const drawer = document.getElementById('drawer-thumbnails');
+        if (!drawer.classList.contains('hidden')) drawer.classList.add('hidden');
+      }
+    });
+
+    // Render KaTeX Math equations on load
+    document.addEventListener("DOMContentLoaded", function() {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ],
+        throwOnError : false
+      });
+      showSlide(1);
+    });
+  </script>
+</body>
+</html>

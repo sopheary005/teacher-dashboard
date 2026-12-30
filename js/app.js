@@ -20,6 +20,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Load and apply profile data
   function renderProfile() {
+    const photoUrl = 'photo_2026-10-30_18-06-42.jpg';
+    if (userAvatarEl) userAvatarEl.src = photoUrl;
+    document.querySelectorAll('#userAvatar, header img, #tab-dashboard img').forEach(img => { img.src = photoUrl; });
     const p = window.appStore.data.profile;
     if (userAvatarEl) userAvatarEl.src = 'photo_2026-10-30_18-06-42.jpg';
     document.querySelectorAll('img[src*=\"bottts\"], img[src*=\"dicebear\"]').forEach(img => img.src = 'photo_2026-10-30_18-06-42.jpg');
