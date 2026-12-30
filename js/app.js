@@ -111,6 +111,10 @@ document.addEventListener('DOMContentLoaded', () => {
       renderPortfolios();
     } else if (tabId === 'tools') {
       if (typeof initFullTools === 'function') initFullTools();
+    } else if (tabId === 'grouppicker') {
+      if (window.groupPicker) {
+        window.groupPicker.init();
+      }
     } else if (tabId === 'mathgames') {
       if (window.mathGames) {
         window.mathGames.showBlitzStart();
@@ -136,6 +140,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (tab) switchTab(tab);
     });
   });
+
+  window.switchDashboardTab = switchTab;
 
   // Category Chip Selection in Quick Task
   const taskChips = document.querySelectorAll('.task-chip');
@@ -469,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (dupAlert) {
-      if ((selectedGradeClass === '9NGS-B2' || selectedGradeClass === 'ALL') && window.appStore.data.dataAlerts?.duplicate9B2) {
+      if ((selectedGradeClass === '9NGS-B1' || selectedGradeClass === 'ALL') && window.appStore.data.dataAlerts?.g9b1MatchedByName) {
         dupAlert.classList.remove('hidden');
       } else {
         dupAlert.classList.add('hidden');
@@ -493,6 +499,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <td class="p-2.5 font-medium text-gray-900 dark:text-white whitespace-nowrap">
           ${s.name}
           ${s.sheetTotal !== undefined && Math.abs(s.sheetTotal - s.total) > 0.01 ? `<span class="ml-1 inline-block px-1.5 py-0.5 text-[10px] rounded bg-amber-100 text-amber-800 font-bold" title="${s.note || ''}">Excel: ${s.sheetTotal}</span>` : ''}
+          ${s.note && s.sheetTotal === undefined ? `<span class="ml-1 inline-block px-1.5 py-0.5 text-[10px] rounded bg-sky-100 text-sky-800 font-bold cursor-help" title="${s.note}">i</span>` : ''}
         </td>
         <td class="p-2.5 text-center text-xs text-gray-500">${s.sex || '-'}</td>
         <td class="p-2.5 text-center font-medium text-xs"><span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700">${s.class}</span></td>
@@ -645,11 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (dupAlert) {
-      if ((selectedAttClass === '9NGS-B2' || selectedAttClass === 'ALL') && window.appStore.data.dataAlerts?.duplicate9B2) {
-        dupAlert.classList.remove('hidden');
-      } else {
-        dupAlert.classList.add('hidden');
-      }
+      dupAlert.classList.add('hidden');
     }
 
     const students = window.gradeManager.getStudentsByClass(selectedAttClass);

@@ -748,3 +748,35 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
     page-break-inside: avoid;
   }
 }
+
+/* ==================== GROUP GENERATOR & SPIN PICKER (ONLINE STOPWATCH STYLE) ==================== */
+@keyframes gpPop {
+  0% { transform: scale(0.75); opacity: 0; }
+  65% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.gp-pop {
+  animation: gpPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gpShake {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  20% { transform: rotate(-14deg) translateY(-6px); }
+  40% { transform: rotate(12deg) translateY(-3px); }
+  60% { transform: rotate(-10deg) translateY(-8px); }
+  80% { transform: rotate(10deg) translateY(-4px); }
+}
+
+.gp-shake {
+  animation: gpShake 0.35s ease-in-out infinite;
+}
+
+#gpStudioShell:fullscreen {
+  padding: 20px;
+  overflow-y: auto;
+  background: #f8fafc;
+}
+.dark #gpStudioShell:fullscreen {
+  background: #0f172a;
+}

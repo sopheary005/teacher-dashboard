@@ -50,7 +50,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="css/style.css?v=2.3">
+  <link rel="stylesheet" href="css/style.css?v=2.4">
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col md:flex-row antialiased">
 
@@ -105,6 +105,13 @@
               <span>សន្លឹកកិច្ចការ</span>
             </div>
             <span class="px-2 py-0.5 text-[10px] font-black rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">PDF</span>
+          </button>
+          <button data-tab="grouppicker" class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-slate-700/50 transition group">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-people-group w-4 text-center text-purple-600"></i>
+              <span>ចែកក្រុម &amp; ចាប់ឈ្មោះ</span>
+            </div>
+            <span class="px-2 py-0.5 text-[10px] font-black rounded-full bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300">NEW</span>
           </button>
         </div>
       </div>
@@ -483,12 +490,7 @@
           <div id="attendanceSummary" class="flex flex-wrap items-center gap-2"></div>
         </div>
 
-        <div id="attDuplicateAlert" class="hidden p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
-          <span class="text-lg shrink-0">⚠️</span>
-          <div>
-            <strong>សូមពិនិត្យបញ្ជីឈ្មោះ «9NGS-B2»៖</strong> ឯកសារ Excel ដែលបានផ្ញើមកសម្រាប់ 9NGS-B2 មានអត្តលេខ ឈ្មោះ និងពិន្ទុ <strong>ដូចគ្នា ១០០% ទៅនឹង 9NGS-B1</strong> (៣៦ នាក់)។ សូមផ្ញើឯកសារ 9NGS-B2 ត្រឹមត្រូវម្ដងទៀត។
-          </div>
-        </div>
+        <div id="attDuplicateAlert" class="hidden p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 text-xs text-sky-900 dark:text-sky-200 flex items-start gap-2.5"></div>
 
         <div id="attendanceListContainer">
           <!-- Dynamically populated -->
@@ -517,10 +519,10 @@
           <div id="gradesClassSummary" class="text-xs text-slate-600 dark:text-slate-300"></div>
         </div>
 
-        <div id="gradesDuplicateAlert" class="hidden p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
-          <span class="text-lg shrink-0">⚠️</span>
+        <div id="gradesDuplicateAlert" class="hidden p-3.5 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 text-xs text-sky-900 dark:text-sky-200 flex items-start gap-2.5">
+          <span class="text-lg shrink-0">ℹ️</span>
           <div>
-            <strong>សូមពិនិត្យបញ្ជី «9NGS-B2»៖</strong> ឯកសារ Excel 9NGS-B2 ដូចគ្នាទាំងស្រុងនឹង 9NGS-B1 (៣៦ នាក់)។ ចំណែកសិស្ស «ម៉ុនអារីយ៉ា (110731)» ផលបូកជាក់ស្ដែង 43.5+16+9.5 = <strong>69</strong> (Excel បង្ហាញ 74)។
+            <strong>ចំណាំសម្រាប់ «9NGS-B1» (៣៥ នាក់)៖</strong> ក្នុង Excel ថ្មី សន្លឹក <code>Sheet1</code> ជួរឈរ <code>H/I</code> (ទម្រង់បើក/បិទ) មានលំដាប់ខុសពីឈ្មោះជួរឈរ <code>B</code> ចំនួន ២៤ ជួរ (វាដូចលំដាប់សន្លឹក <code>បិទ បើក</code> / ជួរ <code>K</code>)។ ដូច្នេះប្រព័ន្ធបាន <strong>ផ្គូផ្គងពិន្ទុបើក/បិទតាមឈ្មោះសិស្សពិតប្រាកដពីសន្លឹក «បិទ បើក»</strong> ដើម្បីកុំឱ្យច្រឡំពិន្ទុគ្នា។ ចំណែក <strong>9NGS-B2 (៣៦ នាក់)</strong> ត្រូវបានបញ្ជាក់ជាបញ្ជីពិតរួចរាល់!
           </div>
         </div>
 
@@ -590,16 +592,40 @@
           <p class="text-xs text-slate-500">បង្វិលកង់ចាប់ឈ្មោះ, នាឡិកាកំណត់ម៉ោង, និងការបង្កើតក្រុមសិស្ស</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Lucky Wheel Trigger Card -->
           <div class="card-soft p-6 flex flex-col items-center text-center">
             <div class="w-16 h-16 rounded-2xl bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 flex items-center justify-center text-3xl mb-4">
               🎯
             </div>
-            <h3 class="font-bold text-base text-slate-800 dark:text-white">កង់ចាប់ឈ្មោះសិស្ស (Lucky Wheel)</h3>
-            <p class="text-xs text-slate-400 mt-1 max-w-sm">បង្វិលដើម្បីហៅឈ្មោះសិស្សដោយចៃដន្យ មានសំឡេង និង Effect កាំជ្រួចអបអរ!</p>
+            <h3 class="font-bold text-base text-slate-800 dark:text-white">កង់ចាប់ឈ្មោះសិស្ស</h3>
+            <p class="text-xs text-slate-400 mt-1 max-w-sm">បង្វិលកង់ចាប់ឈ្មោះ 8NGS-B2, 9NGS-B1, 9NGS-B2</p>
             <button onclick="document.getElementById('btnOpenWheel').click()" class="mt-5 px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow transition flex items-center gap-2">
               <i class="fa-solid fa-arrows-rotate"></i> បើកកង់បង្វិល
+            </button>
+          </div>
+
+          <!-- Online Stopwatch Name Picker Card -->
+          <div class="card-soft p-6 flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-pink-100 dark:bg-pink-900/40 text-pink-700 dark:text-pink-300 flex items-center justify-center text-3xl mb-4">
+              🎡
+            </div>
+            <h3 class="font-bold text-base text-slate-800 dark:text-white">Spin ចាប់ឈ្មោះ (4 ម៉ូត)</h3>
+            <p class="text-xs text-slate-400 mt-1 max-w-sm">គម្រូ Online Stopwatch៖ Wheel, Reel, Magic Hat, Duck Race!</p>
+            <button onclick="window.switchDashboardTab('grouppicker'); window.groupPicker.openMode('picker', 'wheel');" class="mt-5 px-6 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-play"></i> បើក Spin Studio
+            </button>
+          </div>
+
+          <!-- Group Generator Card -->
+          <div class="card-soft p-6 flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-3xl mb-4">
+              👥
+            </div>
+            <h3 class="font-bold text-base text-slate-800 dark:text-white">ចែកក្រុមសិស្សស្វ័យប្រវត្តិ</h3>
+            <p class="text-xs text-slate-400 mt-1 max-w-sm">ចែកក្រុមដោយចៃដន្យតាមថ្នាក់ + រើសប្រធានក្រុម + Print PDF!</p>
+            <button onclick="window.switchDashboardTab('grouppicker'); window.groupPicker.openMode('groups');" class="mt-5 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow transition flex items-center gap-2">
+              <i class="fa-solid fa-people-group"></i> ចែកក្រុមឥឡូវ
             </button>
           </div>
 
@@ -608,12 +634,27 @@
             <div class="w-16 h-16 rounded-2xl bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 flex items-center justify-center text-3xl mb-4">
               ⏱️
             </div>
-            <h3 class="font-bold text-base text-slate-800 dark:text-white">នាឡិកាកំណត់ពេល (Classroom Timer)</h3>
-            <p class="text-xs text-slate-400 mt-1 max-w-sm">កំណត់ម៉ោងសម្រាប់សិស្សពិភាក្សា ឬធ្វើលំហាត់ មានសំឡេងរោទ៍ជូនដំណឹង!</p>
+            <h3 class="font-bold text-base text-slate-800 dark:text-white">នាឡិកាកំណត់ពេល</h3>
+            <p class="text-xs text-slate-400 mt-1 max-w-sm">កំណត់ម៉ោងសម្រាប់សិស្សពិភាក្សា ឬធ្វើលំហាត់</p>
             <button onclick="document.getElementById('btnOpenTimer').click()" class="mt-5 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow transition flex items-center gap-2">
               <i class="fa-regular fa-clock"></i> បើកនាឡិកា
             </button>
           </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: GROUP GENERATOR & SPIN PICKER ==================== -->
+      <section id="tab-grouppicker" class="tab-content hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>🎡 ចែកក្រុម &amp; Spin ចាប់ឈ្មោះសិស្ស (Online Stopwatch Style)</span>
+            </h2>
+            <p class="text-xs text-slate-500">ភ្ជាប់ថ្នាក់ទាំង ៣ រួចរាល់៖ 8NGS-B2 (36 នាក់) · 9NGS-B1 (35 នាក់) · 9NGS-B2 (36 នាក់) — សរុប 107 នាក់</p>
+          </div>
+        </div>
+        <div id="groupPickerRoot">
+          <!-- Rendered by window.groupPicker -->
         </div>
       </section>
 
@@ -1711,9 +1752,10 @@
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col items-end pointer-events-none max-w-sm"></div>
 
   <!-- Scripts -->
-  <script src="js/data.js?v=3.1"></script>
+  <script src="js/data.js?v=3.2"></script>
   <script src="js/tools.js?v=2.6"></script>
   <script src="js/grades.js?v=3.0"></script>
+  <script src="js/group-picker.js?v=1.0"></script>
   <script src="js/lesson-plans-data.js?v=1.0"></script>
   <script src="js/lesson-plans.js?v=1.0"></script>
   <script src="js/curriculum-questions.js?v=3.0"></script>
@@ -1721,7 +1763,7 @@
   <script src="js/math-games.js?v=2.6"></script>
   <script src="js/question-bank.js?v=2.8"></script>
   <script src="js/worksheet.js?v=1.0"></script>
-  <script src="js/app.js?v=3.1"></script>
+  <script src="js/app.js?v=3.2"></script>
 </body>
 </html>
 

@@ -2,8 +2,8 @@
  * Data Storage & State Management for Teacher Sopheary (NGS) Dashboard
  */
 
-const STORAGE_KEY = 'SOPHEARY_YK_NGS_DASHBOARD_V4';
-const LEGACY_STORAGE_KEY = 'SOPHEARY_YK_NGS_DASHBOARD_V3';
+const STORAGE_KEY = 'SOPHEARY_YK_NGS_DASHBOARD_V5';
+const LEGACY_STORAGE_KEYS = ['SOPHEARY_YK_NGS_DASHBOARD_V4', 'SOPHEARY_YK_NGS_DASHBOARD_V3'];
 
 const defaultData = {
   profile: {
@@ -32,7 +32,7 @@ const defaultData = {
     {
       id: 2,
       type: 'ជួយសិស្ស',
-      note: 'បំប៉នសិស្សថ្នាក់ 8NGS-B2 និង 9NGS-B1 លើលំហាត់គណិតវិទ្យា',
+      note: 'បំប៉នសិស្សថ្នាក់ 8NGS-B2, 9NGS-B1 និង 9NGS-B2 លើលំហាត់គណិតវិទ្យា',
       date: '2026-11-10',
       time: '04:15 PM',
       done: true
@@ -58,33 +58,27 @@ const defaultData = {
   },
 
   schedule: [
-    // Monday (ចន្ទ)
     { id: 1, day: 'ចន្ទ', dayKey: 'Mo', periodNums: [3, 4], period: 'ម៉ោងទី ៣–៤ (០៩:២៥ - ១១:០០)', timeDetail: '9:25-10:10 / 10:15-11:00', class: '8NGS-B2', subject: 'គណិតវិទ្យា', room: 'M403', hours: 1.5 },
     { id: 2, day: 'ចន្ទ', dayKey: 'Mo', periodNums: [5, 6], period: 'ម៉ោងទី ៥–៦ (១២:៣០ - ១៤:០៥)', timeDetail: '12:30-13:15 / 13:20-14:05', class: '9NGS-B2', subject: 'គណិតវិទ្យា', room: 'M103', hours: 1.5 },
-    // Tuesday (អង្គារ)
     { id: 3, day: 'អង្គារ', dayKey: 'Tu', periodNums: [5, 6], period: 'ម៉ោងទី ៥–៦ (១២:៣០ - ១៤:០៥)', timeDetail: '12:30-13:15 / 13:20-14:05', class: '9NGS-B2', subject: 'គណិតវិទ្យា', room: 'M403', hours: 1.5 },
-    // Wednesday (ពុធ)
     { id: 4, day: 'ពុធ', dayKey: 'We', periodNums: [1, 2], period: 'ម៉ោងទី ១–២ (០៧:៣០ - ០៩:០៥)', timeDetail: '7:30-8:15 / 8:20-9:05', class: '8NGS-B2', subject: 'គណិតវិទ្យា', room: 'M303', hours: 1.5 },
     { id: 5, day: 'ពុធ', dayKey: 'We', periodNums: [5, 6], period: 'ម៉ោងទី ៥–៦ (១២:៣០ - ១៤:០៥)', timeDetail: '12:30-13:15 / 13:20-14:05', class: '9NGS-B1', subject: 'គណិតវិទ្យា', room: 'M203', hours: 1.5 },
-    // Thursday (ព្រហស្បតិ៍)
     { id: 6, day: 'ព្រហស្បតិ៍', dayKey: 'Th', periodNums: [5, 6], period: 'ម៉ោងទី ៥–៦ (១២:៣០ - ១៤:០៥)', timeDetail: '12:30-13:15 / 13:20-14:05', class: '9NGS-B1', subject: 'គណិតវិទ្យា', room: 'M503', hours: 1.5 },
-    // Friday (សុក្រ)
     { id: 7, day: 'សុក្រ', dayKey: 'Fr', periodNums: [1, 2], period: 'ម៉ោងទី ១–២ (០៧:៣០ - ០៩:០៥)', timeDetail: '7:30-8:15 / 8:20-9:05', class: '9NGS-B2', subject: 'គណិតវិទ្យា', room: 'M503', hours: 1.5 },
     { id: 8, day: 'សុក្រ', dayKey: 'Fr', periodNums: [3, 4], period: 'ម៉ោងទី ៣–៤ (០៩:២៥ - ១១:០០)', timeDetail: '9:25-10:10 / 10:15-11:00', class: '9NGS-B1', subject: 'គណិតវិទ្យា', room: 'M403', hours: 1.5 },
     { id: 9, day: 'សុក្រ', dayKey: 'Fr', periodNums: [7, 8], period: 'ម៉ោងទី ៧–៨ (១៤:២៥ - ១៦:០០)', timeDetail: '14:25-15:10 / 15:15-16:00', class: '8NGS-B2', subject: 'គណិតវិទ្យា', room: 'M F1.2', hours: 1.5 }
   ],
 
-  // Data notes shown inside UI so teacher can double-check duplicate/missing uploads
+  // Data notes shown inside UI
   dataAlerts: {
-    duplicate9B2: true,
+    duplicate9B2: false,
+    g9b1MatchedByName: true,
     missingG9LessonPlans: true
   },
 
-  // Score month metadata
   scoreMonth: 'វិច្ឆិកា',
 
-  // Student Rosters & November Scores (from uploaded Excel sheets)
-  // 8NGS-B2: 36 students | 9NGS-B1: 36 students | 9NGS-B2: 36 rows (duplicate upload of 9NGS-B1 — flagged!)
+  // Verified Student Rosters & Scores (Total: 107 students = 36 + 35 + 36)
   students: [
     // === 8NGS-B2 (36 students) ===
     { uid: '8NGS-B2_0110492', id: '0110492', name: 'ឈនវណ្ណដារិទ្ធ', sex: '', class: '8NGS-B2', activity: 44, closedExam: 14, openExam: 6 },
@@ -124,90 +118,90 @@ const defaultData = {
     { uid: '8NGS-B2_0110525', id: '0110525', name: 'សុងសុភរ័ត្ន', sex: '', class: '8NGS-B2', activity: 35, closedExam: 15, openExam: 8 },
     { uid: '8NGS-B2_0110510', id: '0110510', name: 'អ៊ុនចាន់សុដាលីន', sex: '', class: '8NGS-B2', activity: 39, closedExam: 7, openExam: 2.5 },
 
-    // === 9NGS-B1 (36 students) ===
-    { uid: '9NGS-B1_110708', id: '110708', name: 'កងសុដាវណ្ណ', sex: '', class: '9NGS-B1', activity: 23, closedExam: 9, openExam: 10 },
-    { uid: '9NGS-B1_110728', id: '110728', name: 'កបឌីចន្ទវិច្ឆិកា', sex: '', class: '9NGS-B1', activity: 45, closedExam: 15, openExam: 13.5 },
-    { uid: '9NGS-B1_109888', id: '109888', name: 'គង់ឧត្តម', sex: '', class: '9NGS-B1', activity: 35.5, closedExam: 12, openExam: 8 },
-    { uid: '9NGS-B1_110713', id: '110713', name: 'គិនសោភ័គ្គឌីពុទ្ធិ', sex: '', class: '9NGS-B1', activity: 21, closedExam: 8, openExam: 5.5 },
-    { uid: '9NGS-B1_109856', id: '109856', name: 'ចិន្តាសុខស្រីនាថ', sex: '', class: '9NGS-B1', activity: 48, closedExam: 12, openExam: 13.5 },
-    { uid: '9NGS-B1_110715', id: '110715', name: 'ចែមកញ្ញា', sex: '', class: '9NGS-B1', activity: 40.5, closedExam: 9, openExam: 7.5 },
-    { uid: '9NGS-B1_110709', id: '110709', name: 'ឆាំឧត្តមបណ្ឌិត', sex: '', class: '9NGS-B1', activity: 36, closedExam: 4, openExam: 4 },
-    { uid: '9NGS-B1_110730', id: '110730', name: 'ជាម៉ីម៉ី', sex: '', class: '9NGS-B1', activity: 44, closedExam: 15, openExam: 14.5 },
-    { uid: '9NGS-B1_110716', id: '110716', name: 'ជាវលីលក្ខណា', sex: '', class: '9NGS-B1', activity: 45, closedExam: 12, openExam: 10.5 },
-    { uid: '9NGS-B1_109569', id: '109569', name: 'ជុំដាវីរ៉ា', sex: '', class: '9NGS-B1', activity: 50, closedExam: 15, openExam: 12 },
-    { uid: '9NGS-B1_110735', id: '110735', name: 'ជឿនសុវណ្ណា', sex: '', class: '9NGS-B1', activity: 24.5, closedExam: 6, openExam: 5 },
-    { uid: '9NGS-B1_110733', id: '110733', name: 'ជៀវណានជឺ', sex: '', class: '9NGS-B1', activity: 44, closedExam: 13, openExam: 11.5 },
-    { uid: '9NGS-B1_109940', id: '109940', name: 'ដូរ៉ាសុម៉ារី', sex: '', class: '9NGS-B1', activity: 47, closedExam: 13, openExam: 10.5 },
-    { uid: '9NGS-B1_110711', id: '110711', name: 'ដំសុមុន្នី', sex: '', class: '9NGS-B1', activity: 35, closedExam: 11, openExam: 7 },
-    { uid: '9NGS-B1_110729', id: '110729', name: 'ឌុកសត្យា', sex: '', class: '9NGS-B1', activity: 40.5, closedExam: 12, openExam: 6.5 },
-    { uid: '9NGS-B1_110712', id: '110712', name: 'តេកគីមឡេង', sex: '', class: '9NGS-B1', activity: 33.5, closedExam: 6, openExam: 3 },
-    { uid: '9NGS-B1_110719', id: '110719', name: 'ថនចរិយាពេជ', sex: '', class: '9NGS-B1', activity: 44.5, closedExam: 12, openExam: 10 },
-    { uid: '9NGS-B1_109532', id: '109532', name: 'ធុនបរមមុនិ', sex: '', class: '9NGS-B1', activity: 53, closedExam: 17, openExam: 14 },
-    { uid: '9NGS-B1_110710', id: '110710', name: 'បឿនប៊ុនណា', sex: '', class: '9NGS-B1', activity: 49, closedExam: 14, openExam: 12 },
-    { uid: '9NGS-B1_110722', id: '110722', name: 'ប៉ែនសុវណ្ណភូ', sex: '', class: '9NGS-B1', activity: 58, closedExam: 18, openExam: 16 },
-    { uid: '9NGS-B1_110724', id: '110724', name: 'ប៊ុនសុគន្ធលីហ្សា', sex: '', class: '9NGS-B1', activity: 46, closedExam: 18, openExam: 14.5 },
-    { uid: '9NGS-B1_111750', id: '111750', name: 'ផលមុន្នីពិមាន', sex: '', class: '9NGS-B1', activity: 38.5, closedExam: 12, openExam: 3.5 },
-    { uid: '9NGS-B1_110736', id: '110736', name: 'ពិនច័ន្ទរង្សី', sex: '', class: '9NGS-B1', activity: 43, closedExam: 16, openExam: 10.5 },
-    { uid: '9NGS-B1_110717', id: '110717', name: 'ពឹងវ៉ីហ្គង់', sex: '', class: '9NGS-B1', activity: 50.5, closedExam: 15, openExam: 14.5 },
-    { uid: '9NGS-B1_110718', id: '110718', name: 'ពុំបញ្ញាសុធារតន៍', sex: '', class: '9NGS-B1', activity: 45, closedExam: 6, openExam: 4 },
-    { uid: '9NGS-B1_110734', id: '110734', name: 'ភិននុតប្រាផា', sex: '', class: '9NGS-B1', activity: 48, closedExam: 4, openExam: 2.5 },
-    { uid: '9NGS-B1_110720', id: '110720', name: 'មឿងជីវ័ន្ត', sex: '', class: '9NGS-B1', activity: 59, closedExam: 19, openExam: 13.5 },
-    { uid: '9NGS-B1_110731', id: '110731', name: 'ម៉ុនអារីយ៉ា', sex: '', class: '9NGS-B1', activity: 43.5, closedExam: 16, openExam: 9.5, sheetTotal: 74, sheetGrade: 'C', note: 'ពិន្ទុ Excel សរុប 74 (ផលបូកជាក់ស្ដែង 69)' },
-    { uid: '9NGS-B1_110727', id: '110727', name: 'ម៉ុមងួនម៉េង', sex: '', class: '9NGS-B1', activity: 41, closedExam: 16, openExam: 14.5 },
-    { uid: '9NGS-B1_110714', id: '110714', name: 'ម៉ែនសែន', sex: '', class: '9NGS-B1', activity: 42, closedExam: 15, openExam: 5 },
-    { uid: '9NGS-B1_110723', id: '110723', name: 'យឹមរ៉ាលីសសន្តិមេត្តា', sex: '', class: '9NGS-B1', activity: 42.5, closedExam: 11, openExam: 10 },
-    { uid: '9NGS-B1_110527', id: '110527', name: 'យុទ្ធថាបញ្ញារិទ្ធ', sex: '', class: '9NGS-B1', activity: 39, closedExam: 15, openExam: 14.5 },
-    { uid: '9NGS-B1_109851', id: '109851', name: 'រ៉េតរចនា', sex: '', class: '9NGS-B1', activity: 41, closedExam: 11, openExam: 2.5 },
-    { uid: '9NGS-B1_110732', id: '110732', name: 'រ៉េនបូធិរាជ', sex: '', class: '9NGS-B1', activity: 51, closedExam: 17, openExam: 10.5 },
-    { uid: '9NGS-B1_110726', id: '110726', name: 'រ័ត្នចន្ទសូលីដា', sex: '', class: '9NGS-B1', activity: 53, closedExam: 15, openExam: 17 },
-    { uid: '9NGS-B1_110721', id: '110721', name: 'ហេងភាងកល្យាណី', sex: '', class: '9NGS-B1', activity: 21, closedExam: 12, openExam: 8 },
+    // === 9NGS-B1 (35 students — Sheet1 activity + បិទ បើក matched by student name) ===
+    { uid: '9NGS-B1_01', id: '9B1-01', name: 'កេត សុនារីរិទ្ធ', sex: '', class: '9NGS-B1', activity: 57, closedExam: 19, openExam: 15, classAct: 17, notebook: 20, groupVideo: 10, quiz: 10 },
+    { uid: '9NGS-B1_02', id: '9B1-02', name: 'កែវ សុវណ្ណឆឺស៊ី', sex: '', class: '9NGS-B1', activity: 40, closedExam: 4, openExam: 2, classAct: 6, notebook: 15, groupVideo: 10, quiz: 9 },
+    { uid: '9NGS-B1_03', id: '9B1-03', name: 'ខន ច័ន្ទតារារាជ្យ', sex: '', class: '9NGS-B1', activity: 51, closedExam: 19, openExam: 14.5, classAct: 15, notebook: 17, groupVideo: 10, quiz: 9 },
+    { uid: '9NGS-B1_04', id: '9B1-04', name: 'គឹម លីឆេង', sex: '', class: '9NGS-B1', activity: 60, closedExam: 19, openExam: 16, classAct: 20, notebook: 20, groupVideo: 10, quiz: 10 },
+    { uid: '9NGS-B1_05', id: '9B1-05', name: 'គុណ សុឌីណា', sex: '', class: '9NGS-B1', activity: 60, closedExam: 7, openExam: 6, classAct: 20, notebook: 20, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 14/18)' },
+    { uid: '9NGS-B1_06', id: '9B1-06', name: 'គ្រី វៀតណារ៉ាក់', sex: '', class: '9NGS-B1', activity: 57, closedExam: 18, openExam: 14, classAct: 17, notebook: 20, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 11/17)' },
+    { uid: '9NGS-B1_07', id: '9B1-07', name: 'ឃី ដាលីស', sex: '', class: '9NGS-B1', activity: 41, closedExam: 17, openExam: 11, classAct: 10, notebook: 12, groupVideo: 10, quiz: 9, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 2.5/10)' },
+    { uid: '9NGS-B1_08', id: '9B1-08', name: 'ឆុងសុភាពឬទ្ធនិកា', sex: '', class: '9NGS-B1', activity: 33, closedExam: 10, openExam: 2.5, classAct: 5, notebook: 10, groupVideo: 10, quiz: 8, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 4.5/14)' },
+    { uid: '9NGS-B1_09', id: '9B1-09', name: 'ឆេង ម៉េងឃាង', sex: '', class: '9NGS-B1', activity: 45, closedExam: 15, openExam: 10.5, classAct: 10, notebook: 20, groupVideo: 10, quiz: 5, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 8/15)' },
+    { uid: '9NGS-B1_10', id: '9B1-10', name: 'ជា តុងហ៊ាង', sex: '', class: '9NGS-B1', activity: 34, closedExam: 14, openExam: 4.5, classAct: 4, notebook: 12, groupVideo: 10, quiz: 8, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 2/4)' },
+    { uid: '9NGS-B1_11', id: '9B1-11', name: 'ជា សិរីរតន:សិដ្ឋ', sex: '', class: '9NGS-B1', activity: 53, closedExam: 15, openExam: 8, classAct: 15, notebook: 18, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 6/7)' },
+    { uid: '9NGS-B1_12', id: '9B1-12', name: 'ជា សុបញ្ញា', sex: '', class: '9NGS-B1', activity: 44, closedExam: 4, openExam: 2, classAct: 11, notebook: 13, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 3.5/11)' },
+    { uid: '9NGS-B1_13', id: '9B1-13', name: 'ឈឿន ច័រិទ្វវិទ្យា', sex: '', class: '9NGS-B1', activity: 53, closedExam: 11, openExam: 3.5, classAct: 16, notebook: 17, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 11/16)' },
+    { uid: '9NGS-B1_14', id: '9B1-14', name: 'ឌុច ច័ន្ទបញ្ញាដែត', sex: '', class: '9NGS-B1', activity: 50, closedExam: 16, openExam: 11, classAct: 13, notebook: 19, groupVideo: 10, quiz: 8, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 10/19)' },
+    { uid: '9NGS-B1_15', id: '9B1-15', name: 'ធី គីមហុង', sex: '', class: '9NGS-B1', activity: 52, closedExam: 19, openExam: 10, classAct: 15, notebook: 17, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 10.5/20)' },
+    { uid: '9NGS-B1_16', id: '9B1-16', name: 'ប៉ុក បញ្ញាបុត្រ', sex: '', class: '9NGS-B1', activity: 36, closedExam: 20, openExam: 10.5, classAct: 8, notebook: 10, groupVideo: 10, quiz: 8, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 4.5/9)' },
+    { uid: '9NGS-B1_17', id: '9B1-17', name: 'ប៉ែន ពេជ្រដារីតា', sex: '', class: '9NGS-B1', activity: 51, closedExam: 17, openExam: 8.5, classAct: 14, notebook: 18, groupVideo: 10, quiz: 9 },
+    { uid: '9NGS-B1_18', id: '9B1-18', name: 'ប៉ែនបញ្ញាពិសិដ្ឋ', sex: '', class: '9NGS-B1', activity: 57, closedExam: 9, openExam: 4.5, classAct: 17, notebook: 20, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 13.5/19)' },
+    { uid: '9NGS-B1_19', id: '9B1-19', name: 'ម៉េងលី រ៉ាឌីម៉ង់', sex: '', class: '9NGS-B1', activity: 44, closedExam: 10, openExam: 13, classAct: 8, notebook: 18, groupVideo: 10, quiz: 8 },
+    { uid: '9NGS-B1_20', id: '9B1-20', name: 'មុត សុវត្ថារ៉ា', sex: '', class: '9NGS-B1', activity: 56, closedExam: 19, openExam: 13.5, classAct: 16, notebook: 20, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 14.5/19)' },
+    { uid: '9NGS-B1_21', id: '9B1-21', name: 'រិទ្ធី លីនី', sex: '', class: '9NGS-B1', activity: 46, closedExam: 19, openExam: 14.5, classAct: 14, notebook: 12, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 10.5/15)' },
+    { uid: '9NGS-B1_22', id: '9B1-22', name: 'លី វណ្ណថុល', sex: '', class: '9NGS-B1', activity: 48, closedExam: 12, openExam: 10, classAct: 9, notebook: 19, groupVideo: 10, quiz: 10 },
+    { uid: '9NGS-B1_23', id: '9B1-23', name: 'វុត្ថា ដានីញ៉ែល', sex: '', class: '9NGS-B1', activity: 47, closedExam: 14, openExam: 2.5, classAct: 15, notebook: 15, groupVideo: 10, quiz: 7 },
+    { uid: '9NGS-B1_24', id: '9B1-24', name: 'ស៊ុន វុឌ្ឍិនីន', sex: '', class: '9NGS-B1', activity: 48, closedExam: 17, openExam: 16.5, classAct: 11, notebook: 17, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 10/10)' },
+    { uid: '9NGS-B1_25', id: '9B1-25', name: 'សាន សុខសិរីវឌ្ឍនា', sex: '', class: '9NGS-B1', activity: 60, closedExam: 10, openExam: 3.5, classAct: 20, notebook: 20, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 14/17)' },
+    { uid: '9NGS-B1_26', id: '9B1-26', name: 'សាវុន មុន្នីវណ្ណ', sex: '', class: '9NGS-B1', activity: 49, closedExam: 17, openExam: 14, classAct: 12, notebook: 17, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 11.5/14)' },
+    { uid: '9NGS-B1_27', id: '9B1-27', name: 'សុង វិភាសិរី', sex: '', class: '9NGS-B1', activity: 60, closedExam: 14, openExam: 11.5, classAct: 20, notebook: 20, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 16.5/17)' },
+    { uid: '9NGS-B1_28', id: '9B1-28', name: 'សោម ទិត្យបូណា', sex: '', class: '9NGS-B1', activity: 49, closedExam: 13, openExam: 12, classAct: 11, notebook: 18, groupVideo: 10, quiz: 10 },
+    { uid: '9NGS-B1_29', id: '9B1-29', name: 'ស្រៀង ម៉េងល័ង', sex: '', class: '9NGS-B1', activity: 52, closedExam: 20, openExam: 11, classAct: 13, notebook: 20, groupVideo: 10, quiz: 9 },
+    { uid: '9NGS-B1_30', id: '9B1-30', name: 'សំណាង ម៉ីលីន', sex: '', class: '9NGS-B1', activity: 51, closedExam: 10, openExam: 10, classAct: 11, notebook: 20, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 11/18)' },
+    { uid: '9NGS-B1_31', id: '9B1-31', name: 'ហៃ វណ្ណមុន្នីរាជ', sex: '', class: '9NGS-B1', activity: 41, closedExam: 18, openExam: 11, classAct: 13, notebook: 10, groupVideo: 10, quiz: 8, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 11.5/17)' },
+    { uid: '9NGS-B1_32', id: '9B1-32', name: 'ឡាយ បញ្ញារាជ', sex: '', class: '9NGS-B1', activity: 58, closedExam: 17, openExam: 11.5, classAct: 18, notebook: 20, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 16.5/18)' },
+    { uid: '9NGS-B1_33', id: '9B1-33', name: 'អ៊ុច ហ៊ុនសានីកា', sex: '', class: '9NGS-B1', activity: 50, closedExam: 15, openExam: 14, classAct: 13, notebook: 17, groupVideo: 10, quiz: 10 },
+    { uid: '9NGS-B1_34', id: '9B1-34', name: 'អាន ណាសុលីដា', sex: '', class: '9NGS-B1', activity: 53, closedExam: 18, openExam: 16.5, classAct: 15, notebook: 18, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 11/19)' },
+    { uid: '9NGS-B1_35', id: '9B1-35', name: 'អឿន សុបញ្ញា', sex: '', class: '9NGS-B1', activity: 54, closedExam: 19, openExam: 11, classAct: 15, notebook: 19, groupVideo: 10, quiz: 10, note: 'ផ្គូផ្គងពិន្ទុបិទ/បើកតាមឈ្មោះពីសន្លឹក បិទ បើក (Sheet1 H/I ដើម: 3.5/10)' },
 
-    // === 9NGS-B2 (36 rows — DUPLICATE ALERT: identical to 9NGS-B1 in uploaded Excel!) ===
-    { uid: '9NGS-B2_110708', id: '110708', name: 'កងសុដាវណ្ណ', sex: '', class: '9NGS-B2', activity: 23, closedExam: 9, openExam: 10, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110728', id: '110728', name: 'កបឌីចន្ទវិច្ឆិកា', sex: '', class: '9NGS-B2', activity: 45, closedExam: 15, openExam: 13.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_109888', id: '109888', name: 'គង់ឧត្តម', sex: '', class: '9NGS-B2', activity: 35.5, closedExam: 12, openExam: 8, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110713', id: '110713', name: 'គិនសោភ័គ្គឌីពុទ្ធិ', sex: '', class: '9NGS-B2', activity: 21, closedExam: 8, openExam: 5.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_109856', id: '109856', name: 'ចិន្តាសុខស្រីនាថ', sex: '', class: '9NGS-B2', activity: 48, closedExam: 12, openExam: 13.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110715', id: '110715', name: 'ចែមកញ្ញា', sex: '', class: '9NGS-B2', activity: 40.5, closedExam: 9, openExam: 7.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110709', id: '110709', name: 'ឆាំឧត្តមបណ្ឌិត', sex: '', class: '9NGS-B2', activity: 36, closedExam: 4, openExam: 4, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110730', id: '110730', name: 'ជាម៉ីម៉ី', sex: '', class: '9NGS-B2', activity: 44, closedExam: 15, openExam: 14.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110716', id: '110716', name: 'ជាវលីលក្ខណា', sex: '', class: '9NGS-B2', activity: 45, closedExam: 12, openExam: 10.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_109569', id: '109569', name: 'ជុំដាវីរ៉ា', sex: '', class: '9NGS-B2', activity: 50, closedExam: 15, openExam: 12, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110735', id: '110735', name: 'ជឿនសុវណ្ណា', sex: '', class: '9NGS-B2', activity: 24.5, closedExam: 6, openExam: 5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110733', id: '110733', name: 'ជៀវណានជឺ', sex: '', class: '9NGS-B2', activity: 44, closedExam: 13, openExam: 11.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_109940', id: '109940', name: 'ដូរ៉ាសុម៉ារី', sex: '', class: '9NGS-B2', activity: 47, closedExam: 13, openExam: 10.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110711', id: '110711', name: 'ដំសុមុន្នី', sex: '', class: '9NGS-B2', activity: 35, closedExam: 11, openExam: 7, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110729', id: '110729', name: 'ឌុកសត្យា', sex: '', class: '9NGS-B2', activity: 40.5, closedExam: 12, openExam: 6.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110712', id: '110712', name: 'តេកគីមឡេង', sex: '', class: '9NGS-B2', activity: 33.5, closedExam: 6, openExam: 3, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110719', id: '110719', name: 'ថនចរិយាពេជ', sex: '', class: '9NGS-B2', activity: 44.5, closedExam: 12, openExam: 10, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_109532', id: '109532', name: 'ធុនបរមមុនិ', sex: '', class: '9NGS-B2', activity: 53, closedExam: 17, openExam: 14, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110710', id: '110710', name: 'បឿនប៊ុនណា', sex: '', class: '9NGS-B2', activity: 49, closedExam: 14, openExam: 12, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110722', id: '110722', name: 'ប៉ែនសុវណ្ណភូ', sex: '', class: '9NGS-B2', activity: 58, closedExam: 18, openExam: 16, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110724', id: '110724', name: 'ប៊ុនសុគន្ធលីហ្សា', sex: '', class: '9NGS-B2', activity: 46, closedExam: 18, openExam: 14.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_111750', id: '111750', name: 'ផលមុន្នីពិមាន', sex: '', class: '9NGS-B2', activity: 38.5, closedExam: 12, openExam: 3.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110736', id: '110736', name: 'ពិនច័ន្ទរង្សី', sex: '', class: '9NGS-B2', activity: 43, closedExam: 16, openExam: 10.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110717', id: '110717', name: 'ពឹងវ៉ីហ្គង់', sex: '', class: '9NGS-B2', activity: 50.5, closedExam: 15, openExam: 14.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110718', id: '110718', name: 'ពុំបញ្ញាសុធារតន៍', sex: '', class: '9NGS-B2', activity: 45, closedExam: 6, openExam: 4, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110734', id: '110734', name: 'ភិននុតប្រាផា', sex: '', class: '9NGS-B2', activity: 48, closedExam: 4, openExam: 2.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110720', id: '110720', name: 'មឿងជីវ័ន្ត', sex: '', class: '9NGS-B2', activity: 59, closedExam: 19, openExam: 13.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
+    // === 9NGS-B2 (36 students — confirmed real 9NGS-B2 list!) ===
+    { uid: '9NGS-B2_110708', id: '110708', name: 'កងសុដាវណ្ណ', sex: '', class: '9NGS-B2', activity: 23, closedExam: 9, openExam: 10 },
+    { uid: '9NGS-B2_110728', id: '110728', name: 'កបឌីចន្ទវិច្ឆិកា', sex: '', class: '9NGS-B2', activity: 45, closedExam: 15, openExam: 13.5 },
+    { uid: '9NGS-B2_109888', id: '109888', name: 'គង់ឧត្តម', sex: '', class: '9NGS-B2', activity: 35.5, closedExam: 12, openExam: 8 },
+    { uid: '9NGS-B2_110713', id: '110713', name: 'គិនសោភ័គ្គឌីពុទ្ធិ', sex: '', class: '9NGS-B2', activity: 21, closedExam: 8, openExam: 5.5 },
+    { uid: '9NGS-B2_109856', id: '109856', name: 'ចិន្តាសុខស្រីនាថ', sex: '', class: '9NGS-B2', activity: 48, closedExam: 12, openExam: 13.5 },
+    { uid: '9NGS-B2_110715', id: '110715', name: 'ចែមកញ្ញា', sex: '', class: '9NGS-B2', activity: 40.5, closedExam: 9, openExam: 7.5 },
+    { uid: '9NGS-B2_110709', id: '110709', name: 'ឆាំឧត្តមបណ្ឌិត', sex: '', class: '9NGS-B2', activity: 36, closedExam: 4, openExam: 4 },
+    { uid: '9NGS-B2_110730', id: '110730', name: 'ជាម៉ីម៉ី', sex: '', class: '9NGS-B2', activity: 44, closedExam: 15, openExam: 14.5 },
+    { uid: '9NGS-B2_110716', id: '110716', name: 'ជាវលីលក្ខណា', sex: '', class: '9NGS-B2', activity: 45, closedExam: 12, openExam: 10.5 },
+    { uid: '9NGS-B2_109569', id: '109569', name: 'ជុំដាវីរ៉ា', sex: '', class: '9NGS-B2', activity: 50, closedExam: 15, openExam: 12 },
+    { uid: '9NGS-B2_110735', id: '110735', name: 'ជឿនសុវណ្ណា', sex: '', class: '9NGS-B2', activity: 24.5, closedExam: 6, openExam: 5 },
+    { uid: '9NGS-B2_110733', id: '110733', name: 'ជៀវណានជឺ', sex: '', class: '9NGS-B2', activity: 44, closedExam: 13, openExam: 11.5 },
+    { uid: '9NGS-B2_109940', id: '109940', name: 'ដូរ៉ាសុម៉ារី', sex: '', class: '9NGS-B2', activity: 47, closedExam: 13, openExam: 10.5 },
+    { uid: '9NGS-B2_110711', id: '110711', name: 'ដំសុមុន្នី', sex: '', class: '9NGS-B2', activity: 35, closedExam: 11, openExam: 7 },
+    { uid: '9NGS-B2_110729', id: '110729', name: 'ឌុកសត្យា', sex: '', class: '9NGS-B2', activity: 40.5, closedExam: 12, openExam: 6.5 },
+    { uid: '9NGS-B2_110712', id: '110712', name: 'តេកគីមឡេង', sex: '', class: '9NGS-B2', activity: 33.5, closedExam: 6, openExam: 3 },
+    { uid: '9NGS-B2_110719', id: '110719', name: 'ថនចរិយាពេជ', sex: '', class: '9NGS-B2', activity: 44.5, closedExam: 12, openExam: 10 },
+    { uid: '9NGS-B2_109532', id: '109532', name: 'ធុនបរមមុនិ', sex: '', class: '9NGS-B2', activity: 53, closedExam: 17, openExam: 14 },
+    { uid: '9NGS-B2_110710', id: '110710', name: 'បឿនប៊ុនណា', sex: '', class: '9NGS-B2', activity: 49, closedExam: 14, openExam: 12 },
+    { uid: '9NGS-B2_110722', id: '110722', name: 'ប៉ែនសុវណ្ណភូ', sex: '', class: '9NGS-B2', activity: 58, closedExam: 18, openExam: 16 },
+    { uid: '9NGS-B2_110724', id: '110724', name: 'ប៊ុនសុគន្ធលីហ្សា', sex: '', class: '9NGS-B2', activity: 46, closedExam: 18, openExam: 14.5 },
+    { uid: '9NGS-B2_111750', id: '111750', name: 'ផលមុន្នីពិមាន', sex: '', class: '9NGS-B2', activity: 38.5, closedExam: 12, openExam: 3.5 },
+    { uid: '9NGS-B2_110736', id: '110736', name: 'ពិនច័ន្ទរង្សី', sex: '', class: '9NGS-B2', activity: 43, closedExam: 16, openExam: 10.5 },
+    { uid: '9NGS-B2_110717', id: '110717', name: 'ពឹងវ៉ីហ្គង់', sex: '', class: '9NGS-B2', activity: 50.5, closedExam: 15, openExam: 14.5 },
+    { uid: '9NGS-B2_110718', id: '110718', name: 'ពុំបញ្ញាសុធារតន៍', sex: '', class: '9NGS-B2', activity: 45, closedExam: 6, openExam: 4 },
+    { uid: '9NGS-B2_110734', id: '110734', name: 'ភិននុតប្រាផា', sex: '', class: '9NGS-B2', activity: 48, closedExam: 4, openExam: 2.5 },
+    { uid: '9NGS-B2_110720', id: '110720', name: 'មឿងជីវ័ន្ត', sex: '', class: '9NGS-B2', activity: 59, closedExam: 19, openExam: 13.5 },
     { uid: '9NGS-B2_110731', id: '110731', name: 'ម៉ុនអារីយ៉ា', sex: '', class: '9NGS-B2', activity: 43.5, closedExam: 16, openExam: 9.5, sheetTotal: 74, sheetGrade: 'C', note: 'ពិន្ទុ Excel សរុប 74 (ផលបូកជាក់ស្ដែង 69)' },
-    { uid: '9NGS-B2_110727', id: '110727', name: 'ម៉ុមងួនម៉េង', sex: '', class: '9NGS-B2', activity: 41, closedExam: 16, openExam: 14.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110714', id: '110714', name: 'ម៉ែនសែន', sex: '', class: '9NGS-B2', activity: 42, closedExam: 15, openExam: 5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110723', id: '110723', name: 'យឹមរ៉ាលីសសន្តិមេត្តា', sex: '', class: '9NGS-B2', activity: 42.5, closedExam: 11, openExam: 10, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110527', id: '110527', name: 'យុទ្ធថាបញ្ញារិទ្ធ', sex: '', class: '9NGS-B2', activity: 39, closedExam: 15, openExam: 14.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_109851', id: '109851', name: 'រ៉េតរចនា', sex: '', class: '9NGS-B2', activity: 41, closedExam: 11, openExam: 2.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110732', id: '110732', name: 'រ៉េនបូធិរាជ', sex: '', class: '9NGS-B2', activity: 51, closedExam: 17, openExam: 10.5, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110726', id: '110726', name: 'រ័ត្នចន្ទសូលីដា', sex: '', class: '9NGS-B2', activity: 53, closedExam: 15, openExam: 17, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' },
-    { uid: '9NGS-B2_110721', id: '110721', name: 'ហេងភាងកល្យាណី', sex: '', class: '9NGS-B2', activity: 21, closedExam: 12, openExam: 8, note: 'ទិន្នន័យដូច 9NGS-B1 (សូមផ្ទៀងផ្ទាត់ Excel)' }
+    { uid: '9NGS-B2_110727', id: '110727', name: 'ម៉ុមងួនម៉េង', sex: '', class: '9NGS-B2', activity: 41, closedExam: 16, openExam: 14.5 },
+    { uid: '9NGS-B2_110714', id: '110714', name: 'ម៉ែនសែន', sex: '', class: '9NGS-B2', activity: 42, closedExam: 15, openExam: 5 },
+    { uid: '9NGS-B2_110723', id: '110723', name: 'យឹមរ៉ាលីសសន្តិមេត្តា', sex: '', class: '9NGS-B2', activity: 42.5, closedExam: 11, openExam: 10 },
+    { uid: '9NGS-B2_110527', id: '110527', name: 'យុទ្ធថាបញ្ញារិទ្ធ', sex: '', class: '9NGS-B2', activity: 39, closedExam: 15, openExam: 14.5 },
+    { uid: '9NGS-B2_109851', id: '109851', name: 'រ៉េតរចនា', sex: '', class: '9NGS-B2', activity: 41, closedExam: 11, openExam: 2.5 },
+    { uid: '9NGS-B2_110732', id: '110732', name: 'រ៉េនបូធិរាជ', sex: '', class: '9NGS-B2', activity: 51, closedExam: 17, openExam: 10.5 },
+    { uid: '9NGS-B2_110726', id: '110726', name: 'រ័ត្នចន្ទសូលីដា', sex: '', class: '9NGS-B2', activity: 53, closedExam: 15, openExam: 17 },
+    { uid: '9NGS-B2_110721', id: '110721', name: 'ហេងភាងកល្យាណី', sex: '', class: '9NGS-B2', activity: 21, closedExam: 12, openExam: 8 }
   ],
 
   // Attendance Records: { 'YYYY-MM-DD': { '<uid>': 'P' | 'A' | 'L' } }
   attendance: {},
 
-  // Lesson Plans — old sample files removed; real grouped plans loaded from window.DEFAULT_LESSON_PLANS (js/lesson-plans-data.js)
-  lessonPlans: [],
+  // Saved random groups from Group Generator
+  savedGroups: {},
 
-  // Saved edits/overrides for lesson plans keyed by plan id
+  // Lesson Plans — real grouped plans loaded from window.DEFAULT_LESSON_PLANS (js/lesson-plans-data.js)
+  lessonPlans: [],
   lessonPlanEdits: {},
 
   // Teacher Observation & Quality (កម្រិតគុណភាពបង្រៀន NGS ៥០ពិន្ទុ)
@@ -250,7 +244,6 @@ const defaultData = {
     }
   ],
 
-  // Weekly teaching hours matching exact timetable (18 periods × 45 min = 13.5 hrs/week)
   weeklyHours: {
     Mon: 3.0,
     Tue: 1.5,
@@ -274,23 +267,27 @@ class DashboardStore {
         const parsed = JSON.parse(stored);
         if (!parsed.lessonPlanEdits) parsed.lessonPlanEdits = {};
         if (!Array.isArray(parsed.lessonPlans)) parsed.lessonPlans = [];
+        if (!parsed.savedGroups) parsed.savedGroups = {};
         return parsed;
       }
 
-      // One-time gentle migration from V3: keep user tasks/portfolios/observations/streak, replace demo schedule/students/lessonPlans
-      const legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+      // Gentle migration from V4/V3: preserve user tasks, portfolios, lessonPlanEdits, custom lessonPlans, attendance for 8NGS-B2/9NGS-B2
       const fresh = JSON.parse(JSON.stringify(defaultData));
-      if (legacyRaw) {
-        const legacy = JSON.parse(legacyRaw);
-        if (legacy.tasks && Array.isArray(legacy.tasks) && legacy.tasks.length > 0) {
-          fresh.tasks = legacy.tasks;
+      for (const oldKey of LEGACY_STORAGE_KEYS) {
+        const legacyRaw = localStorage.getItem(oldKey);
+        if (!legacyRaw) continue;
+        try {
+          const legacy = JSON.parse(legacyRaw);
+          if (Array.isArray(legacy.tasks) && legacy.tasks.length > 0) fresh.tasks = legacy.tasks;
+          if (Array.isArray(legacy.portfolios) && legacy.portfolios.length > 0) fresh.portfolios = legacy.portfolios;
+          if (legacy.lessonPlanEdits) fresh.lessonPlanEdits = legacy.lessonPlanEdits;
+          if (Array.isArray(legacy.lessonPlans)) fresh.lessonPlans = legacy.lessonPlans;
+          if (legacy.attendance) fresh.attendance = legacy.attendance;
+          if (legacy.profile && typeof legacy.profile.streak === 'number') fresh.profile.streak = legacy.profile.streak;
+        } catch (err) {
+          console.warn('Migration skip:', oldKey, err);
         }
-        if (legacy.portfolios && Array.isArray(legacy.portfolios) && legacy.portfolios.length > 0) {
-          fresh.portfolios = legacy.portfolios;
-        }
-        if (legacy.profile && typeof legacy.profile.streak === 'number') {
-          fresh.profile.streak = legacy.profile.streak;
-        }
+        break;
       }
       this.save(fresh);
       return fresh;
@@ -331,6 +328,7 @@ class DashboardStore {
       if (parsed && parsed.profile) {
         if (!parsed.lessonPlanEdits) parsed.lessonPlanEdits = {};
         if (!Array.isArray(parsed.lessonPlans)) parsed.lessonPlans = [];
+        if (!parsed.savedGroups) parsed.savedGroups = {};
         this.data = parsed;
         this.save();
         return true;
