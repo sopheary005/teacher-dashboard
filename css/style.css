@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Moul&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
   --primary: #7c3aed;
@@ -212,5 +212,394 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
     position: sticky !important;
     top: 0 !important;
     height: 100vh !important;
+  }
+}
+
+/* ==================== WORKSHEET GENERATOR & A4 PDF PRINT ==================== */
+#worksheetPrintRoot {
+  display: none;
+}
+
+.ws-sheet {
+  background: #ffffff;
+  color: #111827;
+  font-family: 'Battambang', 'Kantumruy Pro', sans-serif;
+  padding: 28px 34px;
+  border-radius: 1rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+  line-height: 1.65;
+  font-size: 13.5px;
+}
+
+.ws-header {
+  margin-bottom: 16px;
+}
+
+.ws-kingdom {
+  text-align: center;
+  font-size: 14px;
+  color: #0f172a;
+  line-height: 1.6;
+}
+
+.ws-sub-kingdom {
+  font-size: 12.5px;
+}
+
+.ws-ornament {
+  font-size: 11px;
+  color: #475569;
+  letter-spacing: 2px;
+  margin: 2px 0 8px;
+}
+
+.ws-school-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  border-top: 2px solid #1e293b;
+  padding-top: 8px;
+  margin-bottom: 10px;
+}
+
+.ws-school-left {
+  font-size: 12px;
+  color: #1e293b;
+  min-width: 200px;
+}
+
+.ws-title-right {
+  text-align: right;
+  flex: 1;
+}
+
+.ws-main-title {
+  font-size: 15px;
+  color: #312e81;
+  margin-bottom: 2px;
+}
+
+.ws-lesson-line {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ws-meta-line {
+  font-size: 11.5px;
+  color: #475569;
+}
+
+.ws-student-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  border: 1.25px solid #334155;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #f8fafc;
+}
+
+.ws-score-box {
+  border-left: 1.25px solid #334155;
+  padding-left: 12px;
+  font-weight: 700;
+}
+
+.ws-section {
+  margin-top: 14px;
+}
+
+.ws-written-sep {
+  border-top: 1px dashed #cbd5e1;
+  padding-top: 12px;
+}
+
+.ws-section-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e293b;
+  background: #f1f5f9;
+  border-left: 4px solid #6d28d9;
+  padding: 5px 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.ws-section-sub {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: #475569;
+}
+
+.ws-item {
+  margin-bottom: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.ws-item:hover {
+  background: #f8fafc;
+}
+
+.ws-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.ws-item-q {
+  flex: 1;
+  font-size: 13px;
+  color: #0f172a;
+}
+
+.ws-num {
+  font-weight: 700;
+  color: #312e81;
+  margin-right: 4px;
+}
+
+.ws-meta-inline {
+  margin-left: 6px;
+  font-size: 10.5px;
+  color: #64748b;
+}
+
+.ws-lvl {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 3px;
+}
+.ws-lvl-easy { background: #dcfce7; color: #166534; }
+.ws-lvl-med { background: #fef3c7; color: #92400e; }
+.ws-lvl-hard { background: #fee2e2; color: #991b1b; }
+
+.ws-item-actions {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ws-act-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.ws-opts-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 18px;
+  margin-top: 5px;
+  padding-left: 18px;
+}
+
+.ws-opts-1 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  margin-top: 5px;
+  padding-left: 18px;
+}
+
+.ws-opt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #1e293b;
+}
+
+.ws-opt-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  border: 1.25px solid #475569;
+  font-size: 10.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ws-written-item {
+  border: 1px solid #e2e8f0;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: #fff;
+}
+
+.ws-solution-box {
+  margin-top: 6px;
+}
+
+.ws-solution-label {
+  font-size: 12px;
+  font-weight: 700;
+  font-style: italic;
+  color: #334155;
+  margin-bottom: 2px;
+}
+
+.ws-write-line {
+  height: 26px;
+  border-bottom: 1px dashed #94a3b8;
+  width: 100%;
+}
+
+.ws-answer-key {
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 2px solid #312e81;
+}
+
+.ws-ak-header {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.ws-ak-header h4 {
+  font-size: 14px;
+  color: #312e81;
+}
+
+.ws-ak-header p {
+  font-size: 11.5px;
+  color: #475569;
+}
+
+.ws-ak-block {
+  margin-bottom: 14px;
+}
+
+.ws-ak-block h5 {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.ws-ak-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ws-ak-cell {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ws-ak-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #312e81;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.ws-ak-witem {
+  border-bottom: 1px dotted #cbd5e1;
+  padding: 5px 0;
+  font-size: 12px;
+}
+
+.ws-ak-wans {
+  font-weight: 700;
+  color: #166534;
+  margin-left: 4px;
+}
+
+.ws-ak-wexp {
+  font-size: 11.5px;
+  color: #334155;
+  padding-left: 16px;
+  margin-top: 2px;
+}
+
+.ws-footer {
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid #cbd5e1;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: #64748b;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 12mm 14mm 12mm;
+  }
+  body.printing-worksheet > *:not(#worksheetPrintRoot) {
+    display: none !important;
+  }
+  body.printing-worksheet #worksheetPrintRoot {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.printing-worksheet .ws-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    font-size: 12.5px !important;
+  }
+  body.printing-worksheet .ws-item:hover {
+    background: transparent !important;
+  }
+  body.printing-worksheet .ws-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+    border-top: none !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+  body.printing-worksheet .ws-write-line {
+    border-bottom: 1px dashed #64748b !important;
+    height: 25px !important;
+  }
+  body.printing-worksheet .ws-ak-letter {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.printing-worksheet .ws-section-title,
+  body.printing-worksheet .ws-student-bar {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 }

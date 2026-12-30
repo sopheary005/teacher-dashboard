@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Main Application Logic & View Controller
  */
 
@@ -118,6 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (tabId === 'questionbank') {
       if (window.questionBank) {
         window.questionBank.init();
+      }
+    } else if (tabId === 'worksheet') {
+      if (window.worksheetBuilder) {
+        window.worksheetBuilder.init();
       }
     } else if (tabId === 'settings') {
       loadSettingsForm();

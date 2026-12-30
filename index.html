@@ -50,7 +50,7 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="css/style.css?v=2.1">
+  <link rel="stylesheet" href="css/style.css?v=2.2">
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col md:flex-row antialiased">
 
@@ -97,7 +97,14 @@
               <i class="fa-solid fa-book-open-reader w-4 text-center text-purple-600"></i>
               <span>ធនាគារសំណួរ</span>
             </div>
-            <span id="sidebarBankCountBadge" class="px-2 py-0.5 text-[10px] font-black rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300">9.1K</span>
+            <span id="sidebarBankCountBadge" class="px-2 py-0.5 text-[10px] font-black rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300">7.6K</span>
+          </button>
+          <button data-tab="worksheet" class="nav-link w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-purple-50 dark:hover:bg-slate-700/50 transition group">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-file-pen w-4 text-center text-purple-600"></i>
+              <span>សន្លឹកកិច្ចការ</span>
+            </div>
+            <span class="px-2 py-0.5 text-[10px] font-black rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">PDF</span>
           </button>
         </div>
       </div>
@@ -643,7 +650,7 @@
           <!-- Total Questions Count Badge -->
           <div class="shrink-0">
             <span id="filterQuestionCountBadge" class="px-3.5 py-1.5 rounded-xl bg-purple-600 text-white font-bold text-xs shadow flex items-center gap-1.5">
-              🎯 មាន 9,070 សំណួរ
+              🎯 មាន 7,550 សំណួរ
             </span>
           </div>
         </div>
@@ -1080,7 +1087,7 @@
 
       </section>
 
-      <!-- ==================== TAB: QUESTION BANK (ធនាគារសំណួរ 9,070 សំណួរ) ==================== -->
+      <!-- ==================== TAB: QUESTION BANK (ធនាគារសំណួរ 7,550 សំណួរ) ==================== -->
       <section id="tab-questionbank" class="tab-content hidden space-y-6">
         <!-- 1. Teacher & Portal Banner (ដូចរូប KhmerMath ខាងលើ) -->
         <div class="card-soft p-4 bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-purple-500/10 border-l-4 border-amber-500 flex flex-wrap items-center justify-between gap-4">
@@ -1098,7 +1105,7 @@
                 <span>•</span>
                 <span>សិស្ស៖ <strong class="text-purple-600">៣៦ នាក់</strong></span>
                 <span>•</span>
-                <span>សំណួរក្នុងធនាគារ៖ <strong id="bankBannerTotalCount" class="text-emerald-600 font-black">9,070 សំណួរ</strong></span>
+                <span>សំណួរក្នុងធនាគារ៖ <strong id="bankBannerTotalCount" class="text-emerald-600 font-black">7,550 សំណួរ</strong></span>
               </div>
             </div>
           </div>
@@ -1118,7 +1125,7 @@
               <h2 class="text-xl md:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2.5 font-battambang">
                 <i class="fa-solid fa-folder-open text-purple-600"></i>
                 <span>ធនាគារសំណួរ</span>
-                <span id="bankTotalCountBadge" class="text-base text-purple-600 font-mono font-bold">(9,070)</span>
+                <span id="bankTotalCountBadge" class="text-base text-purple-600 font-mono font-bold">(7,550)</span>
               </h2>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 រៀបតាមថ្នាក់ ➔ ជំពូក ➔ មេរៀន។ បន្ថែមសំណួរចូលជំពូក និងមេរៀន រួចពេលបង្កើតតេស្ត គ្រាន់តែជ្រើសរើសពីមេរៀន ឬផ្នែកដែលចង់បាន។
@@ -1152,7 +1159,7 @@
             <h3 class="text-lg font-black text-slate-900 dark:text-white font-battambang flex items-center gap-2">
               <i class="fa-solid fa-list-check text-purple-600"></i>
               <span>សំណួរ</span>
-              <span id="bankFilterCountLabel" class="text-xs text-slate-500 font-normal">(បង្ហាញ 15 នៃ 9,070 សំណួរ)</span>
+              <span id="bankFilterCountLabel" class="text-xs text-slate-500 font-normal">(បង្ហាញ 15 នៃ 7,550 សំណួរ)</span>
             </h3>
 
             <!-- Random Test Button -->
@@ -1246,6 +1253,167 @@
             </div>
             <div class="flex items-center gap-1.5" id="bankPaginationControls">
               <!-- Prev, Page numbers, Next -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: WORKSHEET GENERATOR (សន្លឹកកិច្ចការ PDF) ==================== -->
+      <section id="tab-worksheet" class="tab-content hidden space-y-6">
+        <div class="card-soft p-5 bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 text-white shadow-xl flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl border border-white/30">
+              <i class="fa-solid fa-file-pen"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold font-moul tracking-wide">បង្កើតសន្លឹកកិច្ចការ (PDF)</h2>
+              <p class="text-xs text-purple-100 mt-0.5">
+                រើសមេរៀន ចំណុច កម្រិតលំហាត់ ចំនួន QCM &amp; លំហាត់បែបសរសេរ (មានបន្ទាត់សរសេរខាងក្រោម) — ទាញចេញជា A4 PDF ស្អាតភ្លាមៗ!
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="window.worksheetBuilder.generate(true)" class="px-4 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 border border-white/40 text-white font-bold text-xs transition flex items-center gap-2">
+              <i class="fa-solid fa-shuffle"></i> បង្កើត / ប្តូរសំណួរ
+            </button>
+            <button type="button" onclick="window.worksheetBuilder.exportPDF()" class="px-4 py-2.5 rounded-xl bg-white text-purple-700 hover:bg-purple-50 font-extrabold text-xs shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-file-pdf text-red-500"></i> ទាញចេញជា PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Left Controls Panel -->
+          <div class="xl:col-span-4 space-y-4 no-print">
+            <div class="card-soft p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-2.5">
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                  <i class="fa-solid fa-sliders text-purple-600"></i> កំណត់សន្លឹកកិច្ចការ
+                </h3>
+                <span id="wsCurrentSheetBadge" class="px-2 py-0.5 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-[10px] font-bold">QCM 0 • សរសេរ 0</span>
+              </div>
+
+              <!-- Grade -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">កម្រិតថ្នាក់</label>
+                <select id="wsGradeSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium"></select>
+              </div>
+
+              <!-- Lesson -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">មេរៀន (តម្រៀបតាមសៀវភៅគោល ២០២៦)</label>
+                <select id="wsLessonSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium"></select>
+              </div>
+
+              <!-- Points / Sub-topics -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold text-slate-700 dark:text-slate-300">ជ្រើសរើសចំណុច</label>
+                  <div class="flex gap-2 text-[10px] font-bold">
+                    <button type="button" onclick="window.worksheetBuilder.selectAllPoints(true)" class="text-purple-600 hover:underline">ទាំងអស់</button>
+                    <span class="text-slate-300">|</span>
+                    <button type="button" onclick="window.worksheetBuilder.selectAllPoints(false)" class="text-slate-500 hover:underline">ដកចេញ</button>
+                  </div>
+                </div>
+                <div id="wsPointsContainer" class="max-h-52 overflow-y-auto space-y-1.5 pr-1"></div>
+              </div>
+
+              <!-- Difficulty Level -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">កម្រិតលំហាត់</label>
+                <select id="wsLevelSelect" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium">
+                  <option value="40-40-20">ចម្រុះស្តង់ដា (ងាយ 40% • មធ្យម 40% • ពិបាក 20%)</option>
+                  <option value="all">គ្រប់កម្រិត (ចៃដន្យ)</option>
+                  <option value="ងាយ">ងាយ (Easy)</option>
+                  <option value="មធ្យម">មធ្យម (Medium)</option>
+                  <option value="ពិបាក">ពិបាក (Hard)</option>
+                </select>
+                <p id="wsAvailableCountBadge" class="text-[11px] text-emerald-700 dark:text-emerald-400 mt-1.5 font-medium"></p>
+              </div>
+
+              <!-- Counts: QCM & Written -->
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ចំនួន QCM</label>
+                  <input id="wsQcmCount" type="number" min="0" max="50" value="10" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-center">
+                  <div class="flex flex-wrap gap-1 mt-1.5">
+                    <button type="button" onclick="window.worksheetBuilder.setQuickCount('qcm',0)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 font-bold">0</button>
+                    <button type="button" onclick="window.worksheetBuilder.setQuickCount('qcm',5)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 font-bold">5</button>
+                    <button type="button" onclick="window.worksheetBuilder.setQuickCount('qcm',10)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 font-bold">10</button>
+                    <button type="button" onclick="window.worksheetBuilder.setQuickCount('qcm',15)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 font-bold">15</button>
+                    <button type="button" onclick="window.worksheetBuilder.setQuickCount('qcm',20)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 font-bold">20</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ចំនួនលំហាត់សរសេរ</label>
+                  <input id="wsWrittenCount" type="number" min="0" max="20" value="4" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-center">
+                  <div class="flex flex-wrap gap-1 mt-1.5">
+                    <button type="button" onclick="window.worksheetBuilder.setQuickCount('written',0)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 font-bold">0</button>
+                    <button type="button" onclick="window.worksheetBuilder.setQuickCount('written',2)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 font-bold">2</button>
+                    <button type="button" onclick="window.worksheetBuilder.setQuickCount('written',4)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 font-bold">4</button>
+                    <button type="button" onclick="window.worksheetBuilder.setQuickCount('written',6)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 font-bold">6</button>
+                    <button type="button" onclick="window.worksheetBuilder.setQuickCount('written',8)" class="px-1.5 py-0.5 text-[10px] rounded bg-slate-100 dark:bg-slate-700 hover:bg-purple-100 font-bold">8</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Writing Space Lines -->
+              <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ចំនួនបន្ទាត់សរសេរក្រោមលំហាត់នីមួយៗ</label>
+                <select id="wsWritingLines" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium">
+                  <option value="4">4 បន្ទាត់ (ខ្លី)</option>
+                  <option value="6" selected>6 បន្ទាត់ (ស្តង់ដា)</option>
+                  <option value="8">8 បន្ទាត់ (វែង)</option>
+                  <option value="10">10 បន្ទាត់ (លម្អិត)</option>
+                  <option value="12">12 បន្ទាត់ (ចំណោទ)</option>
+                </select>
+              </div>
+
+              <!-- Header Metadata -->
+              <div class="pt-2 border-t border-slate-100 dark:border-slate-700 space-y-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ចំណងជើងសន្លឹកកិច្ចការ</label>
+                  <input id="wsTitleInput" type="text" value="សន្លឹកកិច្ចការគណិតវិទ្យា" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">រយៈពេល</label>
+                    <input id="wsDurationInput" type="text" value="៤៥ នាទី" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ពិន្ទុសរុប</label>
+                    <input id="wsScoreInput" type="text" value="១០០" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
+                  </div>
+                </div>
+                <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                  <input id="wsIncludeAnswerKey" type="checkbox" checked class="rounded text-purple-600 focus:ring-purple-500">
+                  <span>រួមបញ្ចូលទំព័រ <strong>សន្លឹកចម្លើយ &amp; ដំណោះស្រាយ</strong></span>
+                </label>
+                <label class="flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
+                  <input id="wsShowPointTags" type="checkbox" class="rounded text-purple-600 focus:ring-purple-500">
+                  <span>បង្ហាញឈ្មោះចំណុច &amp; កម្រិតលើលំហាត់</span>
+                </label>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="space-y-2 pt-2">
+                <button type="button" onclick="window.worksheetBuilder.generate(true)" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> បង្កើតសន្លឹកកិច្ចការ
+                </button>
+                <button type="button" onclick="window.worksheetBuilder.exportPDF()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-file-pdf"></i> ទាញចេញជា PDF (A4)
+                </button>
+                <p class="text-[10.5px] text-slate-400 text-center">
+                  គន្លឹះ៖ ពេលផ្ទាំង Print បើកឡើង សូមជ្រើស Destination ជា <strong>Save as PDF</strong>។
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right A4 Live Preview -->
+          <div class="xl:col-span-8">
+            <div id="wsPreviewArea" class="overflow-x-auto">
+              <!-- Rendered live by WorksheetBuilder -->
             </div>
           </div>
         </div>
@@ -1476,11 +1644,12 @@
   <script src="js/data.js?v=2.6"></script>
   <script src="js/tools.js?v=2.6"></script>
   <script src="js/grades.js?v=2.6"></script>
-  <script src="js/curriculum-questions.js?v=2.6"></script>
-  <script src="js/extra-questions-g8-g9.js?v=1.0"></script>
+  <script src="js/curriculum-questions.js?v=3.0"></script>
+  <script src="js/extra-questions-g8-g9.js?v=2.0"></script>
   <script src="js/math-games.js?v=2.6"></script>
-  <script src="js/question-bank.js?v=2.7"></script>
-  <script src="js/app.js?v=2.6"></script>
+  <script src="js/question-bank.js?v=2.8"></script>
+  <script src="js/worksheet.js?v=1.0"></script>
+  <script src="js/app.js?v=2.7"></script>
 </body>
 </html>
 
