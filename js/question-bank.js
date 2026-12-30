@@ -260,6 +260,10 @@ class QuestionBankController {
 
     const totalBadge = document.getElementById('bankTotalCountBadge');
     if (totalBadge) totalBadge.textContent = `(${counts.all.toLocaleString()})`;
+    const bannerBadge = document.getElementById('bankBannerTotalCount');
+    if (bannerBadge) bannerBadge.textContent = `${counts.all.toLocaleString()} សំណួរ`;
+    const sidebarBadge = document.getElementById('sidebarBankCountBadge');
+    if (sidebarBadge) sidebarBadge.textContent = counts.all >= 1000 ? `${(counts.all / 1000).toFixed(1)}K` : `${counts.all}`;
   }
 
   renderLessonDropdown() {
@@ -546,11 +550,27 @@ class QuestionBankController {
 
   /* ================== RANDOM TEST GENERATOR ================== */
   openRandomTestModal() {
+    const defaultGrade = (this.selectedGrade && this.selectedGrade !== 'all' && this.selectedGrade !== 'NGS')
+      ? (this.selectedGrade === '11SC' ? 'ថ្នាក់ទី ១១' : this.selectedGrade === '12SC' ? 'ថ្នាក់ទី ១២' : this.selectedGrade)
+      : 'ថ្នាក់ទី ៨';
+    const gradeLessons = (g) => {
+      if (!window.MATH_DATABASE || !window.MATH_DATABASE.grades) return [];
+      if (g === 'all') {
+        const s = new Set();
+        Object.values(window.MATH_DATABASE.grades).forEach(arr => arr.forEach(l => s.add(l)));
+        return Array.from(s).sort();
+      }
+      return window.MATH_DATABASE.grades[g] || [];
+    };
+    const initLessons = gradeLessons(defaultGrade);
+    const lessonOptionsHtml = `<option value="all">📚 គ្រប់មេរៀន (${initLessons.length})</option>` +
+      initLessons.map(l => `<option value="${l}" ${this.selectedLesson === l ? 'selected' : ''}>${l}</option>`).join('');
+
     window.showStandardDialog({
       title: '🎲 បង្កើតតេស្តចៃដន្យពីធនាគារ (Random Test)',
       html: `
         <div class="py-2 text-left space-y-4">
-          <p class="text-xs text-slate-500">ជ្រើសរើសកម្រិតថ្នាក់ មេរៀន និងចំនួនសំណួរ ដើម្បីបង្កើតកិច្ចការតេស្តភ្លាមៗ៖</p>
+          <p class="text-xs text-slate-500">ជ្រើសរើសកម្រិតថ្នាក់ មេរៀន កម្រិតពិបាក និងចំនួនសំណួរ ដើម្បីបង្កើតកិច្ចការតេស្តភ្លាមៗ៖</p>
           <div>
             <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ចំណងជើងតេស្ត / សន្លឹកកិច្ចការ</label>
             <input id="randomTestTitle" type="text" value="កិច្ចការតេស្តគណិតវិទ្យា NGS" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold">
@@ -559,27 +579,44 @@ class QuestionBankController {
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">កម្រិតថ្នាក់</label>
               <select id="randomTestGrade" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
-                <option value="all">គ្រប់កម្រិតថ្នាក់</option>
-                <option value="ថ្នាក់ទី ៧">ថ្នាក់ទី ៧</option>
-                <option value="ថ្នាក់ទី ៨" selected>ថ្នាក់ទី ៨</option>
-                <option value="ថ្នាក់ទី ៩">ថ្នាក់ទី ៩</option>
-                <option value="ថ្នាក់ទី ៩">ថ្នាក់ទី ៩</option>
-                <option value="ថ្នាក់ទី ១០">ថ្នាក់ទី ១០</option>
-                <option value="ថ្នាក់ទី ១១">ថ្នាក់ទី ១១</option>
-                <option value="ថ្នាក់ទី ១២">ថ្នាក់ទី ១២</option>
+                <option value="all" ${defaultGrade === 'all' ? 'selected' : ''}>គ្រប់កម្រិតថ្នាក់</option>
+                <option value="ថ្នាក់ទី ៧" ${defaultGrade === 'ថ្នាក់ទី ៧' ? 'selected' : ''}>ថ្នាក់ទី ៧</option>
+                <option value="ថ្នាក់ទី ៨" ${defaultGrade === 'ថ្នាក់ទី ៨' ? 'selected' : ''}>ថ្នាក់ទី ៨</option>
+                <option value="ថ្នាក់ទី ៩" ${defaultGrade === 'ថ្នាក់ទី ៩' ? 'selected' : ''}>ថ្នាក់ទី ៩</option>
+                <option value="ថ្នាក់ទី ១០" ${defaultGrade === 'ថ្នាក់ទី ១០' ? 'selected' : ''}>ថ្នាក់ទី ១០</option>
+                <option value="ថ្នាក់ទី ១១" ${defaultGrade === 'ថ្នាក់ទី ១១' ? 'selected' : ''}>ថ្នាក់ទី ១១</option>
+                <option value="ថ្នាក់ទី ១២" ${defaultGrade === 'ថ្នាក់ទី ១២' ? 'selected' : ''}>ថ្នាក់ទី ១២</option>
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ចំនួនសំណួរ</label>
-              <select id="randomTestCount" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-purple-600">
-                <option value="5">៥ សំណួរ (រហ័ស)</option>
-                <option value="10" selected>១០ សំណួរ (ស្តង់ដា)</option>
-                <option value="15">១៥ សំណួរ</option>
-                <option value="20">២០ សំណួរ</option>
-                <option value="25">២៥ សំណួរ</option>
-                <option value="30">៣០ សំណួរ</option>
+              <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">កម្រិតពិបាក</label>
+              <select id="randomTestLevel" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
+                <option value="all" ${this.selectedLevel === 'all' ? 'selected' : ''}>គ្រប់កម្រិត (ចម្រុះ)</option>
+                <option value="40-40-20">ស្តង់ដា 40% ងាយ / 40% មធ្យម / 20% ពិបាក</option>
+                <option value="ងាយ" ${this.selectedLevel === 'ងាយ' ? 'selected' : ''}>ងាយ (Easy)</option>
+                <option value="មធ្យម" ${this.selectedLevel === 'មធ្យម' ? 'selected' : ''}>មធ្យម (Medium)</option>
+                <option value="ពិបាក" ${this.selectedLevel === 'ពិបាក' ? 'selected' : ''}>ពិបាក (Hard)</option>
               </select>
             </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">មេរៀន</label>
+            <select id="randomTestLesson" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs">
+              ${lessonOptionsHtml}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">ចំនួនសំណួរ</label>
+            <select id="randomTestCount" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-purple-600">
+              <option value="5">៥ សំណួរ (រហ័ស)</option>
+              <option value="10" selected>១០ សំណួរ (ស្តង់ដា)</option>
+              <option value="15">១៥ សំណួរ</option>
+              <option value="20">២០ សំណួរ</option>
+              <option value="25">២៥ សំណួរ</option>
+              <option value="30">៣០ សំណួរ</option>
+              <option value="50">៥០ សំណួរ</option>
+              <option value="100">១០០ សំណួរ (ពេញមេរៀន)</option>
+            </select>
           </div>
           <div class="flex items-center gap-2 pt-1">
             <input type="checkbox" id="randomTestIncludeKey" class="w-4 h-4 rounded text-purple-600" checked>
@@ -594,17 +631,58 @@ class QuestionBankController {
       onConfirm: () => {
         const title = document.getElementById('randomTestTitle')?.value || 'កិច្ចការតេស្តគណិតវិទ្យា';
         const grade = document.getElementById('randomTestGrade')?.value || 'all';
+        const lesson = document.getElementById('randomTestLesson')?.value || 'all';
+        const level = document.getElementById('randomTestLevel')?.value || 'all';
         const count = parseInt(document.getElementById('randomTestCount')?.value || '10', 10);
         const includeKey = document.getElementById('randomTestIncludeKey')?.checked ?? true;
 
+        const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
         let pool = this.getAllQuestions();
         if (grade !== 'all') pool = pool.filter(q => q.g === grade);
-        pool = [...pool].sort(() => Math.random() - 0.5);
+        if (lesson !== 'all') pool = pool.filter(q => q.l === lesson);
 
-        const picked = pool.slice(0, count);
+        let picked = [];
+        if (level === '40-40-20') {
+          const nEasy = Math.round(count * 0.4);
+          const nMed = Math.round(count * 0.4);
+          const nHard = Math.max(0, count - nEasy - nMed);
+          const easyPool = shuffle(pool.filter(q => q.level === 'ងាយ'));
+          const medPool = shuffle(pool.filter(q => q.level === 'មធ្យម'));
+          const hardPool = shuffle(pool.filter(q => q.level === 'ពិបាក'));
+          picked = [
+            ...easyPool.slice(0, nEasy),
+            ...medPool.slice(0, nMed),
+            ...hardPool.slice(0, nHard)
+          ];
+          if (picked.length < count) {
+            const usedIds = new Set(picked.map(q => q.id));
+            picked.push(...shuffle(pool.filter(q => !usedIds.has(q.id))).slice(0, count - picked.length));
+          }
+        } else {
+          if (level !== 'all') pool = pool.filter(q => q.level === level);
+          picked = shuffle(pool).slice(0, count);
+        }
+
+        if (picked.length === 0) {
+          alert('មិនមានសំណួរត្រូវនឹងលក្ខខណ្ឌនេះទេ! សូមសាកល្បងជ្រើសរើសមេរៀន ឬកម្រិតផ្សេង។');
+          return;
+        }
         this.openPrintPreview(title, picked, includeKey);
       }
     });
+
+    // Dynamically refresh lessons when grade changes inside the modal
+    setTimeout(() => {
+      const gSel = document.getElementById('randomTestGrade');
+      const lSel = document.getElementById('randomTestLesson');
+      if (gSel && lSel) {
+        gSel.onchange = () => {
+          const ls = gradeLessons(gSel.value);
+          lSel.innerHTML = `<option value="all">📚 គ្រប់មេរៀន (${ls.length})</option>` +
+            ls.map(l => `<option value="${l}">${l}</option>`).join('');
+        };
+      }
+    }, 50);
   }
 
   /* ================== EXPORT & PRINT PAPER ================== */
@@ -657,9 +735,8 @@ class QuestionBankController {
         <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4 text-center">
           <div class="text-left space-y-1">
             <p class="font-moul text-xs">ក្រសួងអប់រំ យុវជន និងកីឡា</p>
-            <p class="font-bold text-xs text-purple-900">សាលារៀនជំនាន់ថ្មី (New Generation School)</p>
-            <p class="text-xs">វិទ្យាល័យព្រះស៊ីសុវត្ថិ • វិទ្យាល័យបឹងត្របែក</p>
-            <p class="text-xs text-slate-600">គ្រូបង្រៀន៖ <strong>នួន បូណង (Bonorng11)</strong></p>
+            <p class="font-bold text-xs text-purple-900">${(window.appStore && window.appStore.data && window.appStore.data.profile && window.appStore.data.profile.schoolName) || 'វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី'}</p>
+            <p class="text-xs text-slate-600">គ្រូបង្រៀន៖ <strong>${(window.appStore && window.appStore.data && window.appStore.data.profile && window.appStore.data.profile.name) || 'ថោង សុភារី'} (${(window.appStore && window.appStore.data && window.appStore.data.profile && window.appStore.data.profile.username) || 'Teacher Pheary'})</strong></p>
           </div>
           <div class="text-center space-y-0.5">
             <p class="font-moul text-xs">ព្រះរាជាណាចក្រកម្ពុជា</p>
@@ -719,11 +796,11 @@ class QuestionBankController {
             <!-- Detailed Solutions -->
             <div class="space-y-3 pt-2">
               <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500">គន្លឹះដោះស្រាយលម្អិត៖</h4>
-              ${questionsList.filter(q => q.e).map((q, idx) => `
+              ${questionsList.map((q, idx) => q.e ? `
                 <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
                   <strong>លំហាត់ទី ${idx + 1}៖</strong> ${this.formatMath(q.e)}
                 </div>
-              `).join('')}
+              ` : '').join('')}
             </div>
           </div>
         ` : ''}

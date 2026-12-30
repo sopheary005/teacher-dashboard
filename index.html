@@ -97,7 +97,7 @@
               <i class="fa-solid fa-book-open-reader w-4 text-center text-purple-600"></i>
               <span>ធនាគារសំណួរ</span>
             </div>
-            <span class="px-2 py-0.5 text-[10px] font-black rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300">5.4K</span>
+            <span id="sidebarBankCountBadge" class="px-2 py-0.5 text-[10px] font-black rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300">9.1K</span>
           </button>
         </div>
       </div>
@@ -643,7 +643,7 @@
           <!-- Total Questions Count Badge -->
           <div class="shrink-0">
             <span id="filterQuestionCountBadge" class="px-3.5 py-1.5 rounded-xl bg-purple-600 text-white font-bold text-xs shadow flex items-center gap-1.5">
-              🎯 មាន 5,470 សំណួរ
+              🎯 មាន 9,070 សំណួរ
             </span>
           </div>
         </div>
@@ -1080,7 +1080,7 @@
 
       </section>
 
-      <!-- ==================== TAB: QUESTION BANK (ធនាគារសំណួរ 5,470 សំណួរ) ==================== -->
+      <!-- ==================== TAB: QUESTION BANK (ធនាគារសំណួរ 9,070 សំណួរ) ==================== -->
       <section id="tab-questionbank" class="tab-content hidden space-y-6">
         <!-- 1. Teacher & Portal Banner (ដូចរូប KhmerMath ខាងលើ) -->
         <div class="card-soft p-4 bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-purple-500/10 border-l-4 border-amber-500 flex flex-wrap items-center justify-between gap-4">
@@ -1098,7 +1098,7 @@
                 <span>•</span>
                 <span>សិស្ស៖ <strong class="text-purple-600">៣៦ នាក់</strong></span>
                 <span>•</span>
-                <span>សំណួរក្នុងធនាគារ៖ <strong class="text-emerald-600 font-black">5,470 សំណួរ</strong></span>
+                <span>សំណួរក្នុងធនាគារ៖ <strong id="bankBannerTotalCount" class="text-emerald-600 font-black">9,070 សំណួរ</strong></span>
               </div>
             </div>
           </div>
@@ -1118,7 +1118,7 @@
               <h2 class="text-xl md:text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2.5 font-battambang">
                 <i class="fa-solid fa-folder-open text-purple-600"></i>
                 <span>ធនាគារសំណួរ</span>
-                <span id="bankTotalCountBadge" class="text-base text-purple-600 font-mono font-bold">(5,470)</span>
+                <span id="bankTotalCountBadge" class="text-base text-purple-600 font-mono font-bold">(9,070)</span>
               </h2>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 រៀបតាមថ្នាក់ ➔ ជំពូក ➔ មេរៀន។ បន្ថែមសំណួរចូលជំពូក និងមេរៀន រួចពេលបង្កើតតេស្ត គ្រាន់តែជ្រើសរើសពីមេរៀន ឬផ្នែកដែលចង់បាន។
@@ -1152,7 +1152,7 @@
             <h3 class="text-lg font-black text-slate-900 dark:text-white font-battambang flex items-center gap-2">
               <i class="fa-solid fa-list-check text-purple-600"></i>
               <span>សំណួរ</span>
-              <span id="bankFilterCountLabel" class="text-xs text-slate-500 font-normal">(បង្ហាញ 15 នៃ 5,470 សំណួរ)</span>
+              <span id="bankFilterCountLabel" class="text-xs text-slate-500 font-normal">(បង្ហាញ 15 នៃ 9,070 សំណួរ)</span>
             </h3>
 
             <!-- Random Test Button -->
@@ -1477,8 +1477,9 @@
   <script src="js/tools.js?v=2.6"></script>
   <script src="js/grades.js?v=2.6"></script>
   <script src="js/curriculum-questions.js?v=2.6"></script>
+  <script src="js/extra-questions-g8-g9.js?v=1.0"></script>
   <script src="js/math-games.js?v=2.6"></script>
-  <script src="js/question-bank.js?v=2.6"></script>
+  <script src="js/question-bank.js?v=2.7"></script>
   <script src="js/app.js?v=2.6"></script>
 </body>
 </html>
